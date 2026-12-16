@@ -104,6 +104,8 @@ Result: **6 of 12 Must Met**, 1 of 7 Should (S5 not checked). Each fix since is 
 ## History
 | Date | Commit | Must Met | Should Met |
 |---|---|---|---|
+| 16 Dec 2026 ~19:00, deploy of 61fedfe (tag last-working-2026-12-16c): WhatsApp alert on (Meta, plan B text), Today add button, When needed option, Ask notice; live files match, live_check 19/19, chat_guardrail_check PASS. Not a new review | 61fedfe (live) | 12/12 | 6/7 |
+| 16 Dec 2026 16:31, deploy of a53aec8 (tag last-working-2026-12-16b): C5 class-only error logs and the S2 neutral blocked message now live; live_check 18/19 (a Tamil check-word gap; asked again 2/2 pass). Not a new review | a53aec8 (live) | 12/12 | 6/7 |
 | 16 Dec 2026 15:55, sixth review (budget email verified, contact active) | main after 331eb58 (live 0958984) | 12/12 | 6/7 |
 | 16 Dec 2026 15:45, fifth review (after the breaker deploy and test) | 331eb58 (live tag last-working-2026-12-16 = 0958984) | 11/12 | 6/7 |
 | 16 Dec 2026 15:30, fourth review (WAF off, prompts in one file) | 0958984 (live 213fab7) | 12/12 | 6/7 |
