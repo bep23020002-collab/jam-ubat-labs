@@ -64,7 +64,7 @@ Also needed to pass: none.
 ## Documented
 | ID | Level | Status | Evidence | Fix | Since last |
 |---|---|---|---|---|---|
-| O1 | Must | Met | 6 alarms → `AlertTopic`, y…@gmail.com Confirmed (`o1-sns-and-breaker-…txt`) | - | same |
+| O1 | Must | Met | 6 alarms → `AlertTopic`, y…@gmail.com Confirmed (`o1-sns-and-breaker-…txt`); the old c***@gmail.com subscription is PendingConfirmation: it gets no alerts, can't be unsubscribed until confirmed, and SNS drops it by itself within 3 days | - | same |
 | O2 | Must | Met | README: what it does, Mermaid diagram, deploy, roll back; `REDEPLOY.md` | - | same |
 | O3 | Should | Met | Small clear commits; Kiro spec; all prompts in `prompts.py` | - | same |
 
@@ -74,6 +74,32 @@ Also needed to pass: none.
 ## Questions for the team
 - C1: month to date is USD 10.59 and the forecast is above USD 20. Keep paid test runs to the ones planned?
 - O1: every deploy command must pass Alvin's address as `AlertEmail`, or the subscription moves again.
+
+## Baseline: first check, 16 Dec 09:40 (before the fixes)
+A code check of commit e44b478 against the course checklist, not yet the full review prompt or the AWS account.
+Result: **6 of 12 Must Met**, 1 of 7 Should (S5 not checked). Each fix since is a separate commit (History).
+
+| ID | Level | Baseline | What was missing (fixed in) |
+|---|---|---|---|
+| S1 | Must | Met | - |
+| S2 | Must | Partial | Guardrail on Ask only (0ce0fc5, bd89ff8) |
+| S3 | Must | Met | - |
+| S4 | Must | Met | - |
+| S5 | Should | Unknown | Roles not checked at 09:40 |
+| S6 | Should | Missing | No "AI can be wrong" notice (a2a4787) |
+| S7 | Should | Partial | SSO used; no README note (e1df568) |
+| T1 | Must | Missing | No Bedrock timeout or retry (0225988) |
+| T2 | Must | Met | - |
+| T3 | Must | Partial | Tag `finale-before` only; no README roll back (e1df568) |
+| T4 | Should | Missing | Day 2 task |
+| C1 | Must | Missing | No budget alert (budgets created 16 Dec afternoon) |
+| C2 | Must | Met | - |
+| C3 | Must | Met | - |
+| C4 | Should | Met | - |
+| C5 | Should | Partial | Logs kept 14 days (c9ccea0) |
+| O1 | Must | Missing | Alarms sent no email (676eb28) |
+| O2 | Must | Partial | No diagram picture or model reason in README (e1df568) |
+| O3 | Should | Partial | No Kiro spec for Day 2 (1216d4a) |
 
 ## History
 | Date | Commit | Must Met | Should Met |
@@ -85,3 +111,4 @@ Also needed to pass: none.
 | 16 Dec 2026 15:20, second review (after the 15:10 deploy) | 213fab7 | 10/12 | 5/7 |
 | 16 Dec 2026 14:30, first review | 296fa91 (live cbdda5c) | 11/12 | 5/7 |
 | 16 Dec 2026 09:51–11:35, fixes before it (checklist-fixes-16dec.md, 0ce0fc5, 2fdc6f4) | 0225988 … 2fdc6f4 | not scored | not scored |
+| 16 Dec 2026 09:40, baseline code check (course checklist, not yet the review prompt) | e44b478 | 6/12 | 1/7 (S5 unknown) |
