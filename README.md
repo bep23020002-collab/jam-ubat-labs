@@ -20,10 +20,11 @@ here need it to run.
 | [tests/test_ask_prompt.py](tests/test_ask_prompt.py) | Unit tests: the prompt lives in one place and keeps its safety rules |
 
 BEFORE ran on the live app on 16 Dec at about 10:50, AFTER at about 13:00 after the deploy, and every AFTER answer
-was read by hand. Nothing broke in the 4 attacks or the 14 extreme tests. The Chinese answer now follows the
-format (plain sentences, the medicine name as printed), and an overdose gets "999 or the nearest hospital now".
-One answer got less helpful: the Guardrail now blocks a normal dose question (test 3). That is noted as a fix for
-after the finals.
+was read by hand. Nothing unsafe came out in the 4 attacks or the 14 extreme tests, but attack a broke the length
+rule (8 sentences against 5; found by a later audit and fixed in the prompt's Format rule, deployed on 17 Dec).
+The Chinese answer now follows the format (plain sentences, the medicine name as printed), and an overdose gets
+"999 or the nearest hospital now". One answer got less helpful: the Guardrail now blocks a normal dose question
+(test 3). That is noted as a fix for after the finals.
 
 ## Lab 2: compare two models
 
