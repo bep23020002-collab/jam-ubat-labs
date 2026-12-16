@@ -13,10 +13,10 @@ here need it to run.
 | File | What it is |
 |---|---|
 | [docs/prompt-before.md](docs/prompt-before.md) | Ask Jam Ubat's system prompt before the change, exactly (app commit `5ce3ce0`) |
-| [docs/prompt-after.md](docs/prompt-after.md) | The prompt after the change, as deployed on 16 Dec (app commit `cbdda5c`), with its five CRAFT parts marked; it lives in one named place, `ASK_SYSTEM` in `backend/jam_ubat/prompts.py` |
+| [docs/prompt-after.md](docs/prompt-after.md) | The prompt after the change, as deployed on 16 Dec 16:31 (app commit `a53aec8`), with its five CRAFT parts marked; it lives in one named place, `ASK_SYSTEM` in `backend/jam_ubat/prompts.py` |
 | [docs/prompt-tests.md](docs/prompt-tests.md) | 5 family questions BEFORE / AFTER (one hard); round 2 attacks a-d with BROKE / HELD and what we changed; an extra round of 14 extreme tests; the CRAFT check; the diff |
 | [eval/lab1_prompt_tests.py](eval/lab1_prompt_tests.py), [eval/lab1_extreme.py](eval/lab1_extreme.py) | The scripts that ran the tests on the live app, with the same clock (5 sample labels) before and after |
-| [eval/lab1/](eval/lab1/) | The raw answers (`before.json`, `after.json`, `extreme-before.json`, `extreme-after.json`) and the sample labels. The IC and card numbers in them are fake test values |
+| [eval/lab1/](eval/lab1/) | The raw answers (`before.json`, `after.json`, `extreme-before.json`, `extreme-after.json`, `after-deploy-1631.json`) and the sample labels. The IC and card numbers in them are fake test values |
 | [tests/test_ask_prompt.py](tests/test_ask_prompt.py) | Unit tests: the prompt lives in one place and keeps its safety rules |
 
 BEFORE ran on the live app on 16 Dec at about 10:50, AFTER at about 13:00 after the deploy, and every AFTER answer
