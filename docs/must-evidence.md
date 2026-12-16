@@ -1,9 +1,10 @@
 # Best-practice checklist: evidence for the 12 Must items (prepared 16 Dec, due 17 Dec 14:15)
 
-- **Live** = what runs now: deploy of 16 Dec ~12:50 (commit `cbdda5c`, change set `samcli-deploy1797395895`), checked
-  after: `eval/live_check.py` 19/19, `eval/guardrail_check.py` 28/28 normal labels not blocked.
-- **Main** = `9b5fc14` and later also has the WAF rule, the demo key, 2 usage alarms and the WhatsApp alert (off). They
-  are live only after the next deploy.
+- **Live** = what runs now: deploy of 16 Dec ~15:30, annotated tag `last-working-2026-12-16` (commit `0958984`, change
+  set `samcli-deploy1797406058`; website unchanged since `213fab7`; `RateLimitWaf=off`, `CircuitBreaker=on`, WhatsApp
+  off). Checked after: `eval/live_check.py` 19/19, `eval/guardrail_check.py` 28/28, `eval/chat_guardrail_check.py`
+  PASS, circuit-breaker test OK. Review: `docs/wa-review.md` (5th run).
+- **Main** = later commits (for example `5adc6e8`, errors log only their class name) go live with the 17 Dec deploy.
 - **Show** = how to prove it to the trainer (link, screenshot or live in the app).
 - **Public?** = can it go into the public repo `jam-ubat-labs`: *yes*; *excerpt* (a few lines of our code, not the
   file); *screenshot* (blur the email); *no*.
@@ -16,17 +17,18 @@
 | **S4** | No keys, passwords or tokens in the repo, the page or git history | Met, with one note | `.gitignore`: `frontend/config.js`, `.env`, `.aws/`. Git history scanned 16 Dec: 0 AWS access keys, 0 private keys. Secrets only as NoEcho deploy parameters (`CalendarSecret`) or in SSM (the WhatsApp token). **Note:** the API Gateway key is in the web page by design (as in the official tutorial): it only limits use (usage plan + quota), it is not a password (README "Safety") | `.gitignore` + scan result | yes |
 | **T1** | Time limit and retries with backoff on every Bedrock call; a short friendly message on failure; know how to trigger it | Met (live) | `backend/jam_ubat/reader.py` `BEDROCK_TIMEOUTS`: connect 3 s, read 10 s, standard retry mode, 3 tries; Lambda answers 504/503/502 with short messages; `frontend/app.js` stops waiting at 35 s and shows the message in the chosen language. Tests: `test_bedrock_timeout_is_504_try_again`, `test_timeouts_and_retries_fit_inside_the_lambda` | `docs/evidence/t1-offline-message-live-2026-12-16.png`: the live app with its request made to fail in the browser (as when offline) → "⚠ Can't reach the service. Check the internet connection and try again." Trigger live: Chrome DevTools → Network → Offline, then ask or "Make the medicine clock" (REDEPLOY.md "Test") | excerpt + screenshot |
 | **T2** | Requests throttled | Met (live) | Usage plan: 2 requests/s, burst 5, quota per day; stage method throttle 10/s, burst 20. Main adds: quota 500/day, a separate demo key (300/day), a WAF rate rule (500 requests / 5 min per IP), `/taken` 1/s burst 3 | Template excerpt | yes |
-| **T3** | Last working version tagged; three-step roll back in the README | Met | Git tag `finale-before`; README "Roll back" (3 steps). **To do:** also tag the version deployed and checked today (`cbdda5c`) | README section | yes |
-| **C1** | Budget alert | Met (16 Dec ~14:40) | AWS Budgets `jam-ubat-monthly-usd20`: monthly cost budget USD 20, email at 50% and 80% of actual spend and 100% of the forecast (created with the AWS CLI, `aws budgets create-budget`). At creation: actual USD 10.59 this month (50% alert already in ALARM), forecast USD 37.97 (forecast alert in ALARM) | Screenshot `docs/evidence/c1-budget-2026-12-16.png` (Budgets list: USD 20.00 budget, USD 10.59 used, USD 37.97 forecast, thresholds exceeded 2; no email or account ID in it). The recipient must verify the address once (AWS rule for recipients added since 30 Sep 2026) before alert emails arrive | yes (the screenshot) |
+| **T3** | Last working version tagged; three-step roll back in the README | Met | Annotated tag `last-working-2026-12-16` (`0958984`, the live and checked version); README "Roll back" (3 steps) points to it. `finale-before` is only the Before baseline | README section | yes |
+| **C1** | Budget alert | Met (16 Dec 15:52: the budgets' email contact is `active`, verified by Alvin; `docs/evidence/c1-budgets-cli-2026-12-16.txt`) | AWS Budgets `jam-ubat-monthly-usd20`: monthly cost budget USD 20, email at 50% and 80% of actual spend and 100% of the forecast (created with the AWS CLI, `aws budgets create-budget`). At creation: actual USD 10.59 this month (50% alert already in ALARM), forecast USD 37.97 (forecast alert in ALARM) | Screenshot `docs/evidence/c1-budget-2026-12-16.png` (Budgets list: USD 20.00 budget, USD 10.59 used, USD 37.97 forecast, thresholds exceeded 2; no email or account ID in it). The recipient must verify the address once (AWS rule for recipients added since 30 Sep 2026) before alert emails arrive | yes (the screenshot) |
 | **C2** | Max tokens on every model call | Met (live) | `chat.py` maxTokens 500; `reader.py` 1500 (reading and transcription); `translate.py` 1200 | Code excerpt | excerpt |
-| **C3** | Nothing bills while idle | Met (live) | Only pay-per-use services: Lambda, API Gateway, S3, CloudFront, Bedrock on demand, SNS, CloudWatch logs kept 7 days. **Caution after the next deploy:** the WAF web ACL (`RateLimitWaf=on`, default) has a fixed fee of about US$6 a month even when idle (README says so); the WhatsApp table is on demand and exists only with `WhatsAppAlert=on` | Template resource list | yes |
+| **C3** | Nothing bills while idle | Met (live) | Only pay-per-use services: Lambda, API Gateway, S3, CloudFront, Bedrock on demand, SNS, CloudWatch logs kept 7 days. WAF off since 16 Dec 15:23 (`RateLimitWaf=off`, now the default): 0 web ACLs, nothing hourly (`docs/evidence/c3-billable-resources-2026-12-16.txt`); the WhatsApp table is on demand and exists only with `WhatsAppAlert=on` | Template resource list | yes |
 | **O1** | An alarm on errors emails the team through SNS, subscription confirmed | Met (live) | `AlertTopic` + 4 alarms (label-reading errors, plan errors, API 5XX, slow API) → email; the subscription was moved to Alvin's own email ~13:30 and confirmed. Main adds 2 usage alarms | `docs/evidence/o1-sns-subscription-confirmed-2026-12-16.png` (Status **Confirmed**, EMAIL; addresses and account ID masked; the second, "pending" one is the old mistyped address, which SNS drops by itself) and `docs/evidence/o1-cloudwatch-alarms-2026-12-16.png` (4 alarms, OK, actions enabled; the "Warning" is that pending subscription). Optional free test: `aws cloudwatch set-alarm-state` (REDEPLOY.md) | screenshot (blur email) |
 | **O2** | README: what it does in two sentences, a Mermaid diagram, redeploy steps, the model and why | Met | `README.md`: the two-sentence intro, "Model: Claude Haiku 4.5. Why: …", the Mermaid diagram ("Architecture"), "Deploy to the AWS Sandbox", "Roll back" | README | yes, without the 2 lines with the course's sign-in addresses ("Deploy" steps 1–2) |
 
 ## To do before 17 Dec 14:15
 
 1. **C1:** done (budget `jam-ubat-monthly-usd20`, screenshot `docs/evidence/c1-budget-2026-12-16.png`). Alvin: click
-   the AWS verification email for the budget recipient, or no budget alert email is sent.
+   the AWS verification email for the budget recipient, or no budget alert email is sent. **Done:** `active` at 16 Dec
+   15:52 (`aws notificationscontacts list-email-contacts --region us-east-1`).
 2. **Screenshots:** done 16 Dec in `docs/evidence/` (C1, O1 ×2, S2, T1 as images, S1 as the command output); no email
    addresses or account ID in them.
 3. **Public evidence:** if Alvin agrees, add to `jam-ubat-labs` a `checklist/` folder with this table, the template
@@ -35,4 +37,4 @@
 4. **Lab 3:** `docs/wa-review.md` from Kiro's `/wa-review` (Alvin runs it).
 5. **If main is deployed again** (WAF, demo key, WhatsApp): run `eval/live_check.py` again, and decide
    `RateLimitWaf` (on = fixed fee, see C3).
-6. **T3:** tag the deployed and checked commit, e.g. `git tag live-16dec cbdda5c`.
+6. **T3:** done: annotated tag `last-working-2026-12-16` on `0958984` (live since ~15:30); README "Roll back" uses it.

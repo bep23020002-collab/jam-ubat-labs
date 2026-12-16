@@ -35,11 +35,13 @@ The Chinese answer now follows the format (plain sentences, the medicine name as
 
 **Model: Claude Haiku 4.5. Why: on the same 26 test labels it made up no values, while Amazon Nova 2 Lite made up a dose on the smudged furosemide label, the one error this app must never make.**
 
-## Lab 3: best-practice checklist
+## Lab 3: best-practice checklist (Well-Architected review)
 
 | File | What it is |
 |---|---|
-| [docs/must-evidence.md](docs/must-evidence.md) | The 12 Must items (S1-S4, T1-T3, C1-C3, O1-O2): status, the evidence for each, and how to show it |
-| [docs/evidence/](docs/evidence/) | Screenshots and outputs from the live app and the AWS console, 16 Dec 2026: S1 http → https, S2 two tricky questions blocked by the Guardrail, T1 the message when offline, O1 the confirmed alarm email + the 4 alarms, C1 the USD 20 budget. Email addresses, the account ID and the site address are masked |
+| [docs/wa-review.md](docs/wa-review.md) | The Well-Architected review, run with the course's review prompt (fifth run, 16 Dec 15:45): each item with its status, evidence and the top fixes |
+| [docs/must-evidence.md](docs/must-evidence.md) | The 12 Must items (S1-S4, T1-T3, C1-C3, O1-O2): the evidence for each, and how to show it |
+| [docs/evidence/](docs/evidence/) | Screenshots and AWS CLI outputs from 16 Dec 2026 (read only): S1 http → https, S2 tricky questions blocked live, S4 secret scan of the git history, T1 the offline message, T2 usage plans and the circuit breaker, C1 budgets, C3 no idle-billing resources, O1 the confirmed alarm email, the 6 alarms and a breaker test. Email addresses, the account ID and the site address are masked |
 
-The Well-Architected review (`docs/wa-review.md`) will be added here.
+Status on 16 Dec 15:45: **11 of 12 Must items Met**, 6 of 7 Should. The one left is C1: the USD 20 budgets and their
+email alerts exist, but AWS sends budget emails only to a verified address, and the address was not verified yet.
