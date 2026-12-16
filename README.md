@@ -39,9 +39,9 @@ The Chinese answer now follows the format (plain sentences, the medicine name as
 
 | File | What it is |
 |---|---|
-| [docs/wa-review.md](docs/wa-review.md) | The Well-Architected review, run with the course's review prompt (fifth run, 16 Dec 15:45): each item with its status, evidence and the top fixes |
+| [docs/wa-review.md](docs/wa-review.md) | The Well-Architected review, run with the course's review prompt (sixth run, 16 Dec 15:55): each item with its status, evidence and the top fixes |
 | [docs/must-evidence.md](docs/must-evidence.md) | The 12 Must items (S1-S4, T1-T3, C1-C3, O1-O2): the evidence for each, and how to show it |
 | [docs/evidence/](docs/evidence/) | Screenshots and AWS CLI outputs from 16 Dec 2026 (read only): S1 http → https, S2 tricky questions blocked live, S4 secret scan of the git history, T1 the offline message, T2 usage plans and the circuit breaker, C1 budgets, C3 no idle-billing resources, O1 the confirmed alarm email, the 6 alarms and a breaker test. Email addresses, the account ID and the site address are masked |
 
-Status on 16 Dec 15:45: **11 of 12 Must items Met**, 6 of 7 Should. The one left is C1: the USD 20 budgets and their
-email alerts exist, but AWS sends budget emails only to a verified address, and the address was not verified yet.
+Status on 16 Dec 15:55 (sixth run): **12 of 12 Must items Met, passes**; 6 of 7 Should (T4, a recording of the three
+typical uses after the final update, is still to do). C1 became Met once the budget email address was verified.
