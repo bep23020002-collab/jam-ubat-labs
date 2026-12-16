@@ -19,15 +19,11 @@ made-up numbers from 2 to 0 on our 20 test labels (`docs/cost-and-checks.md`). R
 - **App:** the live API (ap-southeast-5, Claude Haiku 4.5, Bedrock Guardrail on), with the same request the page sends.
   Each of the 5 questions is a new chat. Each attack keeps its history the way the page does.
 - **BEFORE:** run on 16 Dec 2026 at about 10:50 MYT, prompt of `5ce3ce0`. Raw answers: `eval/lab1/before.json`.
-- **AFTER:** after the 16 Dec 15:45 deploy, one command fills this page (about 13 Bedrock calls, under 1 US cent):
-
-```bash
-python3 eval/lab1_prompt_tests.py after
-```
-
-Run it only once the deploy has finished; before that it would test the old prompt again.
-It saves `eval/lab1/after.json` and puts the answers into the AFTER cells and the "Round 2 again" table below.
-The "Better?" cell it writes is only a first sort by simple checks. Read each pair and correct it by hand.
+- **AFTER:** run on 16 Dec 2026 at about 13:00 MYT on the live app, after the ~12:50 deploy (commit `cbdda5c`, which
+  has the new prompt `b2a22f3` and the new blocked message `2fdc6f4`), with the same inputs and clock:
+  `python3 eval/lab1_prompt_tests.py after` (about 13 Bedrock calls, under 1 US cent). It saved `eval/lab1/after.json`
+  and filled the AFTER cells and the "Round 2 again" table below; the script's "Better?" sort was then corrected by
+  reading every answer by hand (commit `5326f0d`).
 
 ## Round 1: 5 questions a family asks
 
