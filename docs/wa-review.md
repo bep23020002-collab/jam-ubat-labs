@@ -1,109 +1,85 @@
 # Well-Architected review: Team Innovibe (UTS), Jam Ubat
-
-Run with Claude Code using the course's review prompt (.kiro/steering/wa-review.md); re-run with /wa-review in Kiro.
-
-Date: 16 Dec 2026 15:55 (MYT) · Commit: HEAD of main after 331eb58 (live: tag `last-working-2026-12-16` = 0958984, deployed ~15:30) · Account: 3583…6714 (sandbox, SSO role) · Region: ap-southeast-5
-
+Run by Kiro with `.kiro/steering/wa-review.md` (`#wa-review`, 16 Dec 16:18). This is the team's review for Lab 3; a double-check run with Claude Code on the same prompt: `docs/wa-review-claude.md`.
+Date: 16 Dec 2026 16:18 (MYT) · Commit: 295888b (live: tag `last-working-2026-12-16` = 0958984) · Account: 3583****6714 (sandbox, SSO role) · Region: ap-southeast-5
 App: pharmacy-label photos → a daily medicine clock. Model: Claude Haiku 4.5 (global profile) on Amazon Bedrock.
-Read only: files and describe/list/get calls. Evidence files: `docs/evidence/` (16 Dec). Checks after the deploy:
-live_check 19/19, guardrail_check 28/28, chat_guardrail_check PASS, circuit-breaker test OK.
+Read only: files, `git log`, and describe/list/get calls. No app request, no model call, no tests run. The repository and the account match (stack `jam-ubat-bedrock-app`).
 
 ## Summary
 - Must items: 12 of 12 Met · Passes: Yes
-- Should items: 6 of 7 Met
-- Since the last review: 1 improved (C1: the budget email is verified), 0 got worse
+- Should items: 6 of 7 Met (T4 is Partial)
+- Since the last review: 1 improved (T4: Missing → Partial), 0 got worse
 - Live checks for 14.30: S1, S2, S3 (mentors try the app); T4 is run by the team
 
 ## Top 5 fixes
-1. **T4: record three typical uses** (Should, effort S)
-   - Problem: no recording yet after the final update.
+1. **T4: repeat the three typical uses after the final deploy** (Should, effort S)
+   - Problem: the 16 Dec 16:10 recording is of the old version. The checklist asks for one after the final update.
    - Fix: in the 16.15–16.30 buffer, record labels → clock, "I've taken it", and Ask Jam Ubat, with the time.
-2. **C5: deploy the error-log change** (Should, already Met; effort S)
-   - Problem: live, an unexpected error still logs a stack trace; main logs the class name only (5adc6e8).
-   - Fix: ship it with the 17 Dec deploy and run `eval/live_check.py` again.
-3. **S7: write the removal date** (Should, already Met; effort S)
-   - Problem: README says the sandbox credentials are removed "after the event", with no date.
+2. **O1: clear the unconfirmed email** (Must, already Met; effort S)
+   - Problem: `c***@gmail.com` is still `PendingConfirmation` on AlertTopic. It gets no alerts.
+   - Fix: ask that person to click "Confirm subscription", or delete the subscription. The confirmed `y***@gmail.com` stays.
+3. **C5: deploy the error-log change** (Should, already Met; effort S)
+   - Problem: live code can still log a stack trace on an unexpected error. `main` logs the class name only (5adc6e8).
+   - Fix: ship it with the final deploy, then run `eval/live_check.py`.
+4. **S7: write the removal date** (Should, already Met; effort S)
+   - Problem: README says the account is removed "after the event", with no date.
    - Fix: add the lease end date to README "Safety".
-4. **S2: a neutral blocked message** (Must, already Met; effort S)
-   - Problem: every guardrail block shows the dose-change sentence, also for a jailbreak.
-   - Fix: a shorter general line when the block is not about a dose.
-5. **C1: tidy the email contacts** (Must, already Met; effort S)
-   - Problem: an unused, unverified contact `contact-B` is still listed.
-   - Fix: delete it in the console (User Notifications → Contacts); the verified one stays.
+5. **S2: a neutral blocked message** (Must, already Met; effort S)
+   - Problem: a guardrail block shows the dose-change sentence, also for a jailbreak.
+   - Fix: show a short general line when the block is not about a dose.
 
 Also needed to pass: none.
 
 ## Safe
 | ID | Level | Status | Evidence | Fix | Since last |
 |---|---|---|---|---|---|
-| S1 | Must | Met | CloudFront `redirect-to-https`; `docs/evidence/s1-https-redirect-2026-12-16.txt` | - | same |
-| S2 | Must | Met | Chat guardrail v2: PROMPT_ATTACK MEDIUM, content filters; s2-check PASS | Fix 4 | same |
-| S3 | Must | Met | `handlers.py`: empty and over 500 characters → 400 | - | same |
-| S4 | Must | Met | 219 commits scanned, 0 findings (`s4-secret-scan-2026-12-16.txt`) | - | same |
-| S5 | Should | Met | 6 roles: own model, own guardrail, logs; breaker: public plan only | - | same |
-| S6 | Should | Met | `index.html`: "AI reads the labels and can be wrong" | - | same |
-| S7 | Should | Met | SSO role `AWSReservedSSO_myisb…`; 0 IAM users; README note | Fix 3 | same |
+| S1 | Must | Met | CloudFront <our-site>.cloudfront.net, `redirect-to-https` | - | same |
+| S2 | Must | Met | Ask guardrail v2 and read guardrail v1 exist; both passed in code | Fix 5 | same |
+| S3 | Must | Met | `handlers.py`: empty or over 500 characters → `BadRequest` | - | same |
+| S4 | Must | Met | 228 commits scanned, 0 key patterns; config.js, secrets.h, .env ignored | - | same |
+| S5 | Should | Met | Bedrock actions scoped to own model and guardrail; no Admin/FullAccess | - | same |
+| S6 | Should | Met | `index.html:546` "AI reads the labels and can be wrong" | - | same |
+| S7 | Should | Met | SSO role; 0 IAM users; README lines 100, 127 | Fix 4 | same |
+
+S2 detail: Ask guardrail has PROMPT_ATTACK MEDIUM, 5 content filters and the DoseChangeAdvice topic. Read guardrail has 5 content filters (no prompt-attack filter, by design: it checks label text). Lambda environment shows both IDs and versions set.
 
 ## Stable
 | ID | Level | Status | Evidence | Fix | Since last |
 |---|---|---|---|---|---|
-| T1 | Must | Met | `reader.py` BEDROCK_TIMEOUTS 3 s/10 s, 3 tries; `app.js` `api()` messages | - | same |
-| T2 | Must | Met | Public 500/day, demo 300/day; breaker live, tested (`t2-usage-plans-…txt`) | - | same |
-| T3 | Must | Met | Annotated tag `last-working-2026-12-16`; README "Roll back" uses it | - | same |
-| T4 | Should | Missing | No recording after the final update yet | Fix 1 | same |
+| T1 | Must | Met | `reader.py` 3 s connect, 10 s read, 3 tries; 504 "took too long" message | - | same |
+| T2 | Must | Met | Stage throttle 10/s burst 20; usage plans 2/s, 500 and 300 a day | - | same |
+| T3 | Must | Met | Annotated tag `last-working-2026-12-16`; README "Roll back" lines 108-115 | - | same |
+| T4 | Should | Partial | `docs/evidence/t4-three-typical-uses-2026-12-16.md` (GIF, 16:10), before final | Fix 1 | improved |
 
 ## Cost-controlled
 | ID | Level | Status | Evidence | Fix | Since last |
 |---|---|---|---|---|---|
-| C1 | Must | Met | 2 budgets USD 20, email alerts; contact `active` (`c1-budgets-cli-…txt`) | Fix 5 | improved |
-| C2 | Must | Met | maxTokens: chat 500, reading and transcription 1500, translation 1200 | - | same |
-| C3 | Must | Met | 0 WAF, EC2, NAT, RDS, ELB (`c3-billable-resources-…txt`) | - | same |
-| C4 | Should | Met | `docs/model-comparison.md`: models compared, Haiku 4.5 kept, why | - | same |
-| C5 | Should | Met | 6 log groups at 7 days; counts only (tested); class-only errors in main | Fix 2 | same |
+| C1 | Must | Met | Budget `jam-ubat-monthly-usd20`: USD 20, email at 50%, 80%, forecast 100% | - | same |
+| C2 | Must | Met | maxTokens set: chat 500, reading 1500 (`chat.py:70`, `reader.py:78`) | - | same |
+| C3 | Must | Met | 0 EC2, NAT, ELB, RDS, DynamoDB, WAF ACLs; CloudFront and Lambda only | - | same |
+| C4 | Should | Met | `docs/model-choice.md` and `docs/model-comparison.md` | - | same |
+| C5 | Should | Met | 6 log groups at 7 days; logs hold counts only | Fix 3 | same |
 
 ## Documented
 | ID | Level | Status | Evidence | Fix | Since last |
 |---|---|---|---|---|---|
-| O1 | Must | Met | 6 alarms → `AlertTopic`, y…@gmail.com Confirmed (`o1-sns-and-breaker-…txt`); the old c***@gmail.com subscription is PendingConfirmation: it gets no alerts, can't be unsubscribed until confirmed, and SNS drops it by itself within 3 days | - | same |
-| O2 | Must | Met | README: what it does, Mermaid diagram, deploy, roll back; `REDEPLOY.md` | - | same |
-| O3 | Should | Met | Small clear commits; Kiro spec; all prompts in `prompts.py` | - | same |
+| O1 | Must | Met | 6 alarms → AlertTopic; `y***@gmail.com` confirmed; one more pending | Fix 2 | same |
+| O2 | Must | Met | README: purpose, Mermaid diagram (line 44), roll back; `REDEPLOY.md` | - | same |
+| O3 | Should | Met | 228 small commits; `prompts.py`; 3 specs in `.kiro/specs/` | - | same |
 
 ## Unknown items: what to show us
-- None. Provisioned throughput cannot be listed (sandbox: AccessDenied on `bedrock:ListProvisionedModelThroughputs`).
+- C3: provisioned throughput cannot be listed from here. The sandbox role may lack `bedrock:ListProvisionedModelThroughputs`, and I did not call it. Earlier evidence says none exists (`c3-billable-resources-2026-12-16.txt`).
+- C1: I could not read whether the budget email contact is verified. Show the contact page, or keep `c1-budgets-cli-2026-12-16.txt` as proof.
+- T1: show the live error message (`t1-offline-message-live-2026-12-16.png` exists).
 
 ## Questions for the team
-- C1: month to date is USD 10.59 and the forecast is above USD 20. Keep paid test runs to the ones planned?
-- O1: every deploy command must pass Alvin's address as `AlertEmail`, or the subscription moves again.
-
-## Baseline: first check, 16 Dec 09:40 (before the fixes)
-A code check of commit e44b478 against the course checklist, not yet the full review prompt or the AWS account.
-Result: **6 of 12 Must Met**, 1 of 7 Should (S5 not checked). Each fix since is a separate commit (History).
-
-| ID | Level | Baseline | What was missing (fixed in) |
-|---|---|---|---|
-| S1 | Must | Met | - |
-| S2 | Must | Partial | Guardrail on Ask only (0ce0fc5, bd89ff8) |
-| S3 | Must | Met | - |
-| S4 | Must | Met | - |
-| S5 | Should | Unknown | Roles not checked at 09:40 |
-| S6 | Should | Missing | No "AI can be wrong" notice (a2a4787) |
-| S7 | Should | Partial | SSO used; no README note (e1df568) |
-| T1 | Must | Missing | No Bedrock timeout or retry (0225988) |
-| T2 | Must | Met | - |
-| T3 | Must | Partial | Tag `finale-before` only; no README roll back (e1df568) |
-| T4 | Should | Missing | Day 2 task |
-| C1 | Must | Missing | No budget alert (budgets created 16 Dec afternoon) |
-| C2 | Must | Met | - |
-| C3 | Must | Met | - |
-| C4 | Should | Met | - |
-| C5 | Should | Partial | Logs kept 14 days (c9ccea0) |
-| O1 | Must | Missing | Alarms sent no email (676eb28) |
-| O2 | Must | Partial | No diagram picture or model reason in README (e1df568) |
-| O3 | Should | Partial | No Kiro spec for Day 2 (1216d4a) |
+- O1: who is `c***@gmail.com`, and should that address get alerts?
+- C1: month to date is USD 10.59 of 20. Are the remaining paid test runs planned?
+- T3: after the final deploy, will you move the tag `last-working-…` to the new version?
 
 ## History
 | Date | Commit | Must Met | Should Met |
 |---|---|---|---|
+| 16 Dec 2026 16:18, Kiro review (docs/wa-review-kiro.md) | 295888b (live 0958984) | 12/12 | 6/7 |
 | 16 Dec 2026 15:55, sixth review (budget email verified, contact active) | main after 331eb58 (live 0958984) | 12/12 | 6/7 |
 | 16 Dec 2026 15:45, fifth review (after the breaker deploy and test) | 331eb58 (live tag last-working-2026-12-16 = 0958984) | 11/12 | 6/7 |
 | 16 Dec 2026 15:30, fourth review (WAF off, prompts in one file) | 0958984 (live 213fab7) | 12/12 | 6/7 |

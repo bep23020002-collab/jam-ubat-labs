@@ -39,8 +39,8 @@ The Chinese answer now follows the format (plain sentences, the medicine name as
 
 | File | What it is |
 |---|---|
-| [docs/wa-review.md](docs/wa-review.md) | The Well-Architected review, run with the course's review prompt (sixth run, 16 Dec 15:55): each item with its status, evidence and the top fixes |
-| [docs/wa-review-kiro.md](docs/wa-review-kiro.md) | The same review run in Kiro (`#wa-review` steering, 16 Dec 16:18): 12/12 Must, 6/7 Should |
+| [docs/wa-review.md](docs/wa-review.md) | **The team's Well-Architected review, run in Kiro** (`#wa-review` steering with the course's review prompt, 16 Dec 16:18): each item with its status, evidence and the top fixes. 12/12 Must, 6/7 Should |
+| [docs/wa-review-claude.md](docs/wa-review-claude.md) | A double-check: the same prompt run with Claude Code (sixth run, 16 Dec 15:55), also 12/12 Must |
 | [docs/must-evidence.md](docs/must-evidence.md) | The 12 Must items (S1-S4, T1-T3, C1-C3, O1-O2): the evidence for each, and how to show it |
 | [docs/evidence/](docs/evidence/) | Screenshots and AWS CLI outputs from 16 Dec 2026 (read only): S1 http → https, S2 tricky questions blocked live, S4 secret scan of the git history, T1 the offline message, T2 usage plans and the circuit breaker, C1 budgets, C3 no idle-billing resources, O1 the confirmed alarm email, the 6 alarms and a breaker test. Email addresses, the account ID and the site address are masked |
 

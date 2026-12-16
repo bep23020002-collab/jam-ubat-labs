@@ -3,7 +3,7 @@
 - **Live** = what runs now: deploy of 16 Dec ~15:30, annotated tag `last-working-2026-12-16` (commit `0958984`, change
   set `samcli-deploy1797406058`; website unchanged since `213fab7`; `RateLimitWaf=off`, `CircuitBreaker=on`, WhatsApp
   off). Checked after: `eval/live_check.py` 19/19, `eval/guardrail_check.py` 28/28, `eval/chat_guardrail_check.py`
-  PASS, circuit-breaker test OK. Review: `docs/wa-review.md` (5th run).
+  PASS, circuit-breaker test OK. Review: `docs/wa-review.md` (run in Kiro, 16 Dec 16:18; double-check with Claude Code: `docs/wa-review-claude.md`).
 - **Main** = later commits (for example `5adc6e8`, errors log only their class name) go live with the 17 Dec deploy.
 - **Show** = how to prove it to the trainer (link, screenshot or live in the app).
 - **Public?** = can it go into the public repo `jam-ubat-labs`: *yes*; *excerpt* (a few lines of our code, not the
@@ -34,7 +34,7 @@
 3. **Public evidence:** if Alvin agrees, add to `jam-ubat-labs` a `checklist/` folder with this table, the template
    (`infra/template.yaml`, no secrets), the README without the sign-in lines, and the screenshots. No other app code:
    only the short excerpts above.
-4. **Lab 3:** `docs/wa-review.md` from Kiro's `/wa-review` (Alvin runs it).
+4. **Lab 3:** done: `docs/wa-review.md`, run in Kiro (`#wa-review`, 16 Dec 16:18), 12/12 Must.
 5. **If main is deployed again** (WAF, demo key, WhatsApp): run `eval/live_check.py` again, and decide
    `RateLimitWaf` (on = fixed fee, see C3).
 6. **T3:** done: annotated tag `last-working-2026-12-16` on `0958984` (live since ~15:30); README "Roll back" uses it.
