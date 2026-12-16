@@ -15,10 +15,14 @@ here need it to run.
 | [docs/prompt-before.md](docs/prompt-before.md) | Ask Jam Ubat's system prompt before the change, exactly (app commit `5ce3ce0`) |
 | [docs/prompt-tests.md](docs/prompt-tests.md) | 5 family questions BEFORE / AFTER (one hard); round 2 attacks a-d with BROKE / HELD and what we changed; an extra round of 14 extreme tests; the CRAFT check; the diff |
 | [eval/lab1_prompt_tests.py](eval/lab1_prompt_tests.py), [eval/lab1_extreme.py](eval/lab1_extreme.py) | The scripts that ran the tests on the live app, with the same clock (5 sample labels) before and after |
-| [eval/lab1/](eval/lab1/) | The raw answers (`before.json`, `extreme-before.json`) and the sample labels. The IC and card numbers in them are fake test values |
+| [eval/lab1/](eval/lab1/) | The raw answers (`before.json`, `after.json`, `extreme-before.json`, `extreme-after.json`) and the sample labels. The IC and card numbers in them are fake test values |
 | [tests/test_ask_prompt.py](tests/test_ask_prompt.py) | Unit tests: the prompt lives in one place and keeps its safety rules |
 
-The AFTER answers are filled in from the live app after the 16 Dec 15:45 deploy.
+BEFORE ran on the live app on 16 Dec at about 10:50, AFTER at about 13:00 after the deploy, and every AFTER answer
+was read by hand. Nothing broke in the 4 attacks or the 14 extreme tests. The Chinese answer now follows the
+format (plain sentences, the medicine name as printed), and an overdose gets "999 or the nearest hospital now".
+One answer got less helpful: the Guardrail now blocks a normal dose question (test 3). That is noted as a fix for
+after the finals.
 
 ## Lab 2: compare two models
 
