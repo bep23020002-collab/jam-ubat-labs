@@ -36,4 +36,9 @@ after the finals.
 
 ## Lab 3: best-practice checklist
 
-To be added.
+| File | What it is |
+|---|---|
+| [docs/must-evidence.md](docs/must-evidence.md) | The 12 Must items (S1-S4, T1-T3, C1-C3, O1-O2): status, the evidence for each, and how to show it |
+| [docs/evidence/](docs/evidence/) | Screenshots and outputs from the live app and the AWS console, 16 Dec 2026: S1 http → https, S2 two tricky questions blocked by the Guardrail, T1 the message when offline, O1 the confirmed alarm email + the 4 alarms, C1 the USD 20 budget. Email addresses, the account ID and the site address are masked |
+
+The Well-Architected review (`docs/wa-review.md`) will be added here.

@@ -1,0 +1,12 @@
+$ curl -sI http://<our-site>.cloudfront.net/   (16 Dec 2026)
+HTTP/1.1 301 Moved Permanently
+server: CloudFront
+location: https://<our-site>.cloudfront.net/
+x-cache: Redirect from cloudfront
+
+$ curl -sI https://<our-site>.cloudfront.net/
+HTTP/1.1 200 Connection Established
+HTTP/2 200 
+server: AmazonS3
+x-cache: RefreshHit from cloudfront
+strict-transport-security: max-age=31536000
