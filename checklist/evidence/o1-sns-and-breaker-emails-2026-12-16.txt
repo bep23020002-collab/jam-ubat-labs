@@ -1,0 +1,23 @@
+O1 alarm email + the circuit breaker's emails: read on 16 Dec 2026 15:40 MYT with the AWS CLI (read only).
+Emails masked; account 3583****6714.
+
+$ aws sns list-subscriptions
+AlertTopic    email   y***@gmail.com                       Confirmed            <- Alvin's Gmail (alarm emails)
+AlertTopic    email   c***@gmail.com                       PendingConfirmation  <- old wrong address, expires by itself
+BreakerTopic  lambda  function:jam-ubat-bedrock-app-breaker Confirmed           <- the circuit breaker
+
+$ aws cloudwatch describe-alarms: 6 alarms, every one has AlertTopic as an action
+(ReadLabelErrors, PlanErrors, Api5xx, ApiLatency, ReadLabelUsage, AskUsage; the two usage alarms also BreakerTopic).
+
+Free breaker test, 16 Dec 15:30 MYT: aws cloudwatch set-alarm-state on ReadLabelUsageAlarm (state ALARM).
+- 15:30:58 alarm history: "Successfully executed action ... BreakerTopic" and "... AlertTopic"
+- 15:31:05 breaker log: {"event": "breaker", "done": "slowed", ..., "schedule_problem": null}
+           public plan 0.2 requests/s, burst 1; demo plan unchanged (2 / 5); restore schedule created
+- 15:31:39 breaker log: {"event": "breaker", "done": "restored", "forced": true}  (put back by hand)
+           public plan 2 requests/s, burst 5 again
+
+$ aws cloudwatch get-metric-statistics AWS/SNS NumberOfNotificationsDelivered, AlertTopic, per minute (MYT)
+15:30  1   <- the alarm email ("ALARM: ...ReadLabelUsageAlarm...")
+15:31  2   <- "Jam Ubat: public traffic slowed for 1 hour" and "Jam Ubat: public traffic back to normal"
+NumberOfNotificationsFailed 15:25-15:40: 0
+(Subjects as sent by backend/breaker.py; Alvin has screenshots of the emails.)

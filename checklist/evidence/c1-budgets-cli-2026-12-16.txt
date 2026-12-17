@@ -1,0 +1,36 @@
+C1 budget alert: read on 16 Dec 2026 15:40 MYT with the AWS CLI (read only), sandbox account 3583****6714.
+Emails masked.
+
+$ aws budgets describe-budgets --account-id <account>
+jam-ubat-budget          20.0 USD  MONTHLY  COST  (no cost filters: the whole account)
+jam-ubat-monthly-usd20   20.0 USD  MONTHLY  COST  (no cost filters: the whole account)
+
+$ aws budgets describe-notifications-for-budget / describe-subscribers-for-notification
+jam-ubat-budget          ACTUAL > 85%       state OK      EMAIL y***@gmail.com
+jam-ubat-budget          ACTUAL > 100%      state OK      EMAIL y***@gmail.com
+jam-ubat-budget          FORECASTED > 100%  state ALARM   EMAIL y***@gmail.com
+jam-ubat-monthly-usd20   ACTUAL > 50%       state ALARM   EMAIL y***@gmail.com
+jam-ubat-monthly-usd20   ACTUAL > 80%       state OK      EMAIL y***@gmail.com
+jam-ubat-monthly-usd20   FORECASTED > 100%  state ALARM   EMAIL y***@gmail.com
+(Both budgets use the same address, Alvin's Gmail.)
+
+Do Budgets emails need confirming? YES. AWS docs, "Email recipients" for AWS Budgets
+(https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-email-recipients.html): AWS Budgets
+sends a verification email (from an @aws.com address) and "only verified addresses receive budget notifications".
+(An SNS-topic subscriber needs the SNS subscription confirmed instead.)
+
+$ aws notificationscontacts list-email-contacts --region us-east-1
+y*****   y***@gmail.com   inactive   created 16 Dec 14:09 MYT   <- the budgets' address: NOT verified yet
+y****     y***@gmail.com   inactive   created 16 Dec 14:07 MYT   <- not used by any budget (an earlier typo?)
+
+=> The budgets exist, but no budget email is sent until Alvin clicks the AWS verification email
+   (status becomes "active"). Two alerts are already in ALARM and were therefore not emailed:
+   actual spend > 50% of USD 20 and the month's forecast > USD 20.
+
+$ aws ce get-cost-and-usage --time-period Start=2026-12-01,End=2026-12-17 --metrics UnblendedCost
+Month to date (1-16 Dec): USD 10.59
+
+Update 16 Dec 2026 15:52 MYT (after Alvin clicked the AWS activation email):
+$ aws notificationscontacts list-email-contacts --region us-east-1
+y*****   y***@gmail.com   active     <- the budgets' address: verified, budget emails are now sent
+y****     y***@gmail.com   inactive   <- not used by any budget

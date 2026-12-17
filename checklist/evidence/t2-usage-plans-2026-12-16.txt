@@ -1,0 +1,12 @@
+T2 request limits: read on 16 Dec 2026 15:40 MYT with the AWS CLI (read only). No key values.
+
+$ aws apigateway get-usage-plans
+public plan (jam-ub-ApiUs-…)        rate 2 requests/s  burst 5  quota 500 a day  stage prod  key: the public key (in the page)
+demo plan (jam-ubat-bedrock-app-demo) rate 2 requests/s  burst 5  quota 300 a day  stage prod  key: the demo key (one phone)
+
+$ aws apigateway get-stage --stage-name prod (method throttles, all keys)
+*/* : 10 requests/s, burst 20
+POST /family-link/{id}/taken : 1 request/s, burst 3
+
+Circuit breaker (CircuitBreaker=on): a usage alarm (> 200 label readings or > 300 questions an hour) slows ONLY the
+public plan to 0.2 requests/s, burst 1, for an hour (tested 16 Dec 15:30, see o1-sns-and-breaker-emails-2026-12-16.txt).

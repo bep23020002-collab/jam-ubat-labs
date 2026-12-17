@@ -46,3 +46,8 @@ The Chinese answer now follows the format (plain sentences, the medicine name as
 
 Status on 16 Dec 15:55 (sixth run): **12 of 12 Must items Met, passes**; 6 of 7 Should (T4, a recording of the three
 typical uses after the final update, is still to do). C1 became Met once the budget email address was verified.
+
+**Day 2 (17 Dec 2026), for the 14:15 checklist and the 14:30 readiness check:** [checklist/](checklist/) holds the 12
+Must items with their evidence after the Day 2 deploy (17 Dec 09:28, tag `last-working-2026-12-17`): the table
+([checklist/README.md](checklist/README.md)), the CloudFormation template (no secrets), the app's README without the
+sign-in addresses, and the screenshots and CLI outputs (emails, the account ID and other identifiers masked).
