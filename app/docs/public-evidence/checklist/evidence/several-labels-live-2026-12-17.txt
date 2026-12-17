@@ -1,0 +1,17 @@
+Day 2 improvement on the live app: several labels in one photo are held, one label still goes on the clock.
+Live since 17 Dec 2026 09:28 MYT (tag last-working-2026-12-17 = 4d3ee04). Checked 17 Dec ~09:40 MYT through the
+deployed API (POST /read-label, then POST /plan), with made-up sample labels only.
+
+photo                        labels_in_photo  status     notes             on the clock  calls  seconds
+eval/multi/five.jpg          5                check      several_labels    no            3      8.6
+eval/multi/two.jpg           2                check      several_labels    no            3      5.0
+frontend/demo/label-1.jpg    1                scheduled  -                 yes           3      3.4
+=> PASS: both multi-label photos held (before the fix: one medicine went on the clock, the others were dropped),
+   the single label unchanged.
+
+Same deploy, other checks (live):
+- eval/guardrail_check.py: 28/28 made-up labels not blocked; 5.0 guardrail text units per label (US$0.00075),
+  675 ms guardrail time, 3.1 s per label, 6,980 model tokens per label (3 calls: reading, double-check, count).
+- eval/live_check.py: 19/19.   eval/chat_guardrail_check.py: PASS.
+- eval/multi_label_check.py (calls Bedrock directly with this checkout's code) could not run: the SSO login had
+  expired; the live API check above covers the same two photos.

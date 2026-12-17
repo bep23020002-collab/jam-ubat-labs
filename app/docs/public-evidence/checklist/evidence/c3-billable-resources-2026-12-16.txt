@@ -1,0 +1,14 @@
+C3 nothing bills while idle: read on 16 Dec 2026 15:40 MYT with the AWS CLI (read only), ap-southeast-5.
+
+Always-on (hourly) resources: none
+  WAF web ACLs (regional / CloudFront): 0 / 0      (RateLimitWaf=off since 15:23)
+  EC2 instances running: 0     NAT gateways: 0     Elastic IPs: 0
+  RDS instances: 0             Load balancers: 0   SageMaker endpoints: 0
+  Bedrock provisioned throughput: cannot be listed (AccessDenied: the sandbox does not allow it), so none can exist
+  DynamoDB tables: 0           (WhatsApp alert off)
+
+Pay-per-use only (nothing billed while idle; storage in cents):
+  Lambda: ReadLabel, Plan, Ask, Calendar, Family, breaker   (6 functions)
+  API Gateway REST API (stage prod), CloudFront: 1 distribution, S3: 2 buckets (website, SAM deploy files)
+  SNS: AlertTopic, BreakerTopic; EventBridge Scheduler: one-time restore schedules only after an alarm
+  CloudWatch Logs: 6 log groups, all kept 7 days; Bedrock on demand (Claude Haiku 4.5)

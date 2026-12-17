@@ -1,0 +1,22 @@
+{
+  "drug_name": "ATORVASTATIN",
+  "strength": "40mg",
+  "form": "tablet",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "times_per_day": 1,
+  "printed_times": [
+    "evening"
+  ],
+  "meal": null,
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 28,
+  "dispensed_date": "2026-11-28",
+  "unclear_fields": [],
+  "_id": "L09-atorvastatin",
+  "_image": "labels/L09-atorvastatin.png",
+  "_pii": [],
+  "accept": {}
+}

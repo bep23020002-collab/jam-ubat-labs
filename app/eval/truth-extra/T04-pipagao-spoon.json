@@ -1,0 +1,25 @@
+{
+  "drug_name": "川贝枇杷膏",
+  "strength": null,
+  "form": "liquid",
+  "dose_amount": 1,
+  "dose_unit": "tablespoon",
+  "times_per_day": 3,
+  "printed_times": [],
+  "meal": null,
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 1,
+  "dispensed_date": "2026-12-05",
+  "unclear_fields": [],
+  "traditional": true,
+  "_id": "T04-pipagao-spoon",
+  "_image": "labels/T04-pipagao-spoon.png",
+  "_pii": [],
+  "accept": {
+    "form": [
+      "other"
+    ]
+  }
+}

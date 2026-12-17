@@ -1,0 +1,23 @@
+{
+  "drug_name": "GLICLAZIDE",
+  "strength": "80mg",
+  "form": "tablet",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "times_per_day": 2,
+  "printed_times": [
+    "morning",
+    "evening"
+  ],
+  "meal": "before_food",
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 60,
+  "dispensed_date": "2026-12-01",
+  "unclear_fields": [],
+  "_id": "L07-gliclazide-photo",
+  "_image": "labels/L07-gliclazide-photo.png",
+  "_pii": [],
+  "accept": {}
+}

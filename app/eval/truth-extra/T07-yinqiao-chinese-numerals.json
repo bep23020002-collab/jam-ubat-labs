@@ -1,0 +1,25 @@
+{
+  "drug_name": "银翘解毒丸",
+  "strength": null,
+  "form": "other",
+  "dose_amount": 1,
+  "dose_unit": "pill",
+  "times_per_day": 2,
+  "printed_times": [],
+  "meal": "after_food",
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 30,
+  "dispensed_date": "2026-12-12",
+  "unclear_fields": [],
+  "traditional": true,
+  "_id": "T07-yinqiao-chinese-numerals",
+  "_image": "labels/T07-yinqiao-chinese-numerals.png",
+  "_pii": [],
+  "accept": {
+    "form": [
+      "tablet"
+    ]
+  }
+}

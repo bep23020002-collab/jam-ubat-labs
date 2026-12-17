@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jam Ubat – Medicine Clock</title>
+<meta name="description" content="Photograph pharmacy labels and get one daily medicine chart in Malay, Chinese, Tamil, English, Indonesian or Tagalog.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jam Ubat">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 50V2a48 48 0 0 1 48 48z' fill='%23FFC53D'/><path d='M50 50h48a48 48 0 0 1-48 48z' fill='%238FD0FF'/><path d='M50 50v48A48 48 0 0 1 2 50z' fill='%23C3B2FF'/><path d='M50 50H2A48 48 0 0 1 50 2z' fill='%2322305E'/></svg>">
+<style>
+  /* Jam Ubat, "big and friendly": a white page, and each time of day as a big bright block with a huge number.
+     Big enough to read from across the table, for any age. */
+  :root {
+    --page: #FFFFFF;
+    --ink: #1D1B16;        /* warm black */
+    --ink-2: #4A463D;      /* secondary text */
+    --soft: #F1EFEA;       /* pills, quiet blocks */
+    --soft-2: #F7F5F0;
+    --line: #E2DED5;
+    --warn: #8A2B12; --warn-bg: #FFE3DC;
+    --ok: #145A39; --ok-bg: #DDF5E6;
+    --focus: #2F7BFF;
+    --sky-morning: #FFC53D; --sky-noon: #8FD0FF; --sky-evening: #C3B2FF; --sky-bedtime: #22305E; --night-ink: #FFFFFF;
+    --red: #D7263D; --blue: #1F5FBF; --green: #2E8B57; --orange: #E07B12; --purple: #7B3FA0;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Noto Sans SC", "Tamil Sangam MN", "Noto Sans Tamil", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 400 18px/1.5 var(--font); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 { font-weight: 800; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+  [hidden] { display: none !important; }
+
+  /* ---------- Masthead ---------- */
+  .masthead { padding: 28px 0 8px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo { width: 48px; height: 48px; border-radius: 50%; flex: none;
+          background: conic-gradient(var(--sky-morning) 0 25%, var(--sky-noon) 0 50%, var(--sky-evening) 0 75%, var(--sky-bedtime) 0); }
+  .masthead h1 { font-size: 36px; letter-spacing: -0.02em; }
+  .masthead p { margin: 12px 0 0; max-width: 30em; font-size: 19px; color: var(--ink-2); }
+
+  main { padding: 8px 0 24px; }
+
+  /* ---------- Steps ---------- */
+  .step { padding: 26px 0 8px; }
+  .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  /* family and whole-day views */
+  .view { padding: 18px 0 8px; }
+  .view-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .view-head h2 { font-size: 28px; flex: 1; }
+  .back-btn-top { min-height: 48px; min-width: 48px; padding: 0 14px; font-size: 22px; }
+  #clockLang, .lang-select { font: 700 17px/1.2 var(--font); padding: 10px 12px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: inherit; min-height: 48px; }
+  .today-top { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+  .lang-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 22px; }
+  details.fam { border: 2px solid var(--line); border-radius: 18px; padding: 0 14px; margin: 10px 0; background: #fff; }
+  details.fam > summary { list-style: none; cursor: pointer; font: 800 20px/1.3 var(--font); padding: 16px 36px 16px 0; position: relative; display: block; width: 100%; box-sizing: border-box; }
+  details.fam > summary::-webkit-details-marker { display: none; }
+  details.fam > summary::after { content: "＋"; font-weight: 900; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); }
+  details.fam[open] > summary::after { content: "－"; }
+  details.fam[open] { padding-bottom: 14px; }
+  .fam-week { border-radius: 18px; background: var(--soft-2); padding: 12px 14px; }
+  .fam-week .week-strip { margin-top: 0; }
+  .meds-list { display: grid; gap: 8px; }
+  .med-line { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; border-radius: 14px; background: var(--soft-2); padding: 10px 12px; }
+  .med-line .med-what { font-size: 17px; line-height: 1.35; }
+  .med-line .med-when { font-size: 15px; color: var(--ink-2); }
+  .today-actions button { flex: 1 1 auto; min-height: 60px; font-size: 19px; }
+
+  /* first page on a new phone: choose the language */
+  .lang-gate { padding: 26px 0 12px; }
+  .lang-gate-title { display: grid; gap: 4px; font: 800 22px/1.3 var(--font); margin: 0 0 18px; }
+  .lang-gate-title span:first-child { font-size: 30px; }
+  .lang-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lang-gate button.lang-choice { min-height: 84px; border-radius: 20px; border: 2px solid var(--line); background: #fff;
+    color: var(--ink); font: 800 22px/1.2 var(--font); padding: 12px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px; text-align: center; }
+  .lang-gate button.lang-choice small { font: 600 15px/1.2 var(--font); color: var(--ink-2); }
+  .lang-gate button.lang-choice:hover { border-color: var(--ink); }
+  /* the daily home */
+  .home { padding: 22px 0 8px; }
+  .today-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .today-head h2 { font-size: 34px; }
+  /* long Tamil words: both sides may wrap instead of pushing "read aloud" off the screen */
+  .today-head > div { min-width: 0; flex: 1 1 auto; }
+  .today-head .guide-link { white-space: normal; text-align: left; }
+  .today-head button.speak-all { flex: 0 1 auto; max-width: 50%; }
+  .today-date { font: 700 18px/1.3 var(--font); color: var(--ink-2); margin-top: 2px; }
+  .day { margin: 16px 0 6px; }
+  .day-count { font: 800 20px/1.3 var(--font); margin-bottom: 8px; }
+  .day-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .day-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; border-radius: 16px; padding: 10px 12px; }
+  .day-row.day-morning { background: #FFF3D1; color: var(--ink); } .day-row.day-noon { background: #E3F3FF; color: var(--ink); }
+  .day-row.day-evening { background: #EEE8FF; color: var(--ink); } .day-row.day-bedtime { background: #E2E6F2; color: var(--ink); }
+  .day-time { font: 900 22px/1 var(--font); font-variant-numeric: tabular-nums; }
+  .day-what { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 17px; }
+  .day-chip { font: 800 15px/1.1 var(--font); border-radius: 999px; padding: 6px 10px; white-space: nowrap; border: 2px solid transparent; }
+  .day-chip.done { background: #e3f5e6; color: #12401f; border-color: #1d6b34; }
+  .day-chip.now { background: var(--ink); color: #fff; }
+  .sample-tag { display: block; font-size: 16px; line-height: 1.4; background: #fff4e0; color: #7a4b00; border: 2px dashed #c98a1a; border-radius: 12px; padding: 8px 12px; font-weight: 800; margin: 8px 0; }
+  .day-chip.later { background: transparent; color: var(--ink-2); font-weight: 700; }  /* a status, not a button */
+  .day-chip.missed { background: #fff4e0; color: #7a4b00; border-color: #c98a1a; }
+  .today-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  button.day-chip { min-height: 48px; cursor: pointer; font: 800 15px/1.1 var(--font); padding: 8px 12px; }
+  button.day-chip.done:hover { background: #d3efd9; } button.day-chip.missed:hover { background: #ffe9c4; }
+  .week-strip { margin-top: 14px; }
+  .week-total { font: 800 18px/1.3 var(--font); margin-bottom: 6px; }
+  .week-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .week-day { border-radius: 12px; padding: 6px 2px; text-align: center; border: 2px solid var(--line); background: #fff; }
+  .week-day .wd { display: block; font: 700 13px/1.2 var(--font); color: var(--ink-2); }
+  .week-day .wn { display: block; font: 900 16px/1.2 var(--font); font-variant-numeric: tabular-nums; }
+  .week-day.full { background: #e3f5e6; border-color: #1d6b34; }
+  .week-day.part { background: #fff4e0; border-color: #c98a1a; }
+  .week-day.zero { background: #fde8e4; border-color: #a3271a; }
+  .week-day.none { opacity: .45; }
+  a.tell-family { margin-top: 10px; background: #25D366; color: #08321a; border: none; font-weight: 800; }
+  .remove-med, .link-btn.remove-med { margin-top: 8px; color: var(--warn); }
+
+  /* first-time walkthrough (tour.js) */
+  .tour-backdrop { position: fixed; inset: 0; z-index: 1000; }
+  .tour-target { position: relative; z-index: 1001; border-radius: 16px;
+    box-shadow: 0 0 0 4px #fff, 0 0 0 9999px rgba(20, 18, 14, .66) !important; }
+  .tour-tip { position: fixed; z-index: 1002; width: min(360px, calc(100vw - 20px)); background: #fff; color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 18px; padding: 12px 16px 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); }
+  .tour-tip p { margin: 4px 0 12px; font-size: 18px; line-height: 1.45; }
+  .tour-count { font: 700 14px/1 var(--font); color: var(--ink-2); }
+  .tour-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .tour-row > div { display: flex; gap: 8px; }
+  .tour-tip button { min-height: 48px; padding: 0 16px; border-radius: 999px; font: 800 17px/1 var(--font); cursor: pointer; }
+  .tour-tip .tour-next, .tour-tip .tour-next:hover { background: var(--ink); color: #fff; border: 2px solid var(--ink); }
+  .tour-tip .tour-back:hover { background: var(--soft); }
+  .tour-tip .tour-skip:hover { background: none; color: var(--ink); }
+  .tour-back { background: #fff; color: var(--ink); border: 2px solid var(--line); }
+  .tour-skip { background: none; border: none; color: var(--ink-2); text-decoration: underline; padding: 0 4px !important; }
+  .refill-date { font: 600 17px/1.2 var(--font); padding: 6px 8px; border: 2px solid var(--line); border-radius: 10px; max-width: 100%; }
+  .refill-table td:last-child { width: 46%; }
+  .refill-sub { font-size: 15px; color: var(--ink-2); margin-top: 4px; }
+  .refill-now { color: var(--warn); font-weight: 700; margin-top: 4px; }
+  .link-btn { background: none; border: none; padding: 4px 0; min-height: 0; color: var(--ink-2); text-decoration: underline; font: 600 15px/1.2 var(--font); cursor: pointer; display: block; }
+  .guide-link { margin-left: auto; background: none; border: 2px solid var(--line); border-radius: 999px; padding: 6px 14px;
+    min-height: 0; font: 700 16px/1.2 var(--font); color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .step-no { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+             background: var(--ink); color: #fff; font: 800 19px var(--font); }
+  .step h2 { font-size: 27px; }
+  .hint { color: var(--ink-2); margin: 6px 0 16px; font-size: 17px; max-width: 38em; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+
+  button, .btn { appearance: none; font: 700 18px var(--font); border-radius: 999px; padding: 12px 22px; min-height: 52px;
+                 display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none;
+                 border: 0; background: var(--soft); color: var(--ink); }
+  button:hover, .btn:hover { background: #E7E3DA; }
+  button.primary { background: var(--ink); color: #fff; }
+  button.primary:hover { background: #000; }
+  a.btn.primary { background: var(--ink); color: #fff; }
+  a.btn.primary:hover { background: #000; }
+  .btn.btn-camera { background: var(--ink); color: #fff; }
+  .days-control { margin-top: 8px; }
+  button.link-btn.days-btn { text-align: left; padding: 6px 0; min-height: 40px; font-size: 16px; }
+  .med-line > .days-control { grid-column: 1 / -1; margin-top: 0; padding-left: 46px; }
+  .days-edit { margin-top: 6px; padding: 12px; border-radius: 16px; background: #F4F2EC; }
+  .day-picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+  .day-pick { min-width: 56px; min-height: 48px; padding: 8px 12px; font-size: 17px; }
+  .day-pick[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .btn.btn-camera:hover { background: #000; }
+  button:disabled { opacity: .35; cursor: not-allowed; }
+  .btn-sample { background: var(--sky-morning); }
+  .btn-sample:hover { background: #FFB81A; }
+  #goBtn { width: 100%; justify-content: center; font-size: 20px; min-height: 60px; border-radius: 18px; }
+  select, input[type=number], input[type=text] { font: 18px var(--font); padding: 10px 16px; border: 2px solid var(--line); border-radius: 14px;
+                                                  background: #fff; color: var(--ink); min-height: 52px; }
+  label.field { display: flex; flex-direction: column; gap: 4px; font-size: 16px; font-weight: 700; }
+
+  /* Language: big pills; the chosen one turns dark */
+  fieldset.langs { border: 0; margin: 4px 0 20px; padding: 0; min-width: 0; }
+  fieldset.langs legend { padding: 0; margin-bottom: 12px; font: 800 20px/1.3 var(--font); }
+  .lang-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lang-options label { position: relative; display: inline-flex; align-items: baseline; gap: 6px; min-height: 52px; padding: 13px 18px;
+                        border-radius: 999px; background: var(--soft); cursor: pointer; }
+  .lang-options input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; border-radius: 999px; }
+  .lang-options span { font: 800 18px/1.1 var(--font); }
+  .lang-options small { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .lang-options label:has(input:checked) { background: var(--ink); color: #fff; }
+  .lang-options label:has(input:checked) small { color: #D8D3C8; }
+  .lang-options label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+  fieldset.langs:disabled label { opacity: .5; cursor: default; }
+
+  .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; margin: 16px 0 6px; }
+  .thumbs:empty { display: none; }
+  .thumb { position: relative; border-radius: 18px; overflow: hidden; background: var(--soft-2); }
+  .thumb img { width: 100%; height: 92px; object-fit: cover; display: block; }
+  .thumb .status { font-size: 15px; padding: 7px 10px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .thumb .box-img { position: absolute; top: 6px; left: 6px; width: 46px; height: 46px; object-fit: cover; border-radius: 10px; border: 2px solid #fff; }
+  .thumb .box-btn { margin: 0 8px 8px; min-height: 38px; padding: 6px 12px; font-size: 14px; background: #fff; }
+  .thumb .x { position: absolute; top: 6px; right: 6px; min-height: 36px; min-width: 36px; padding: 0; justify-content: center; font-size: 15px; background: #fff; }
+
+  .notice { border-radius: 16px; padding: 10px 16px; font-size: 17px; margin: 14px 0 0; background: var(--soft); }
+  .notice.warn { background: var(--warn-bg); color: var(--warn); }
+  .notice.ok { background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+  .spinner { width: 16px; height: 16px; border: 3px solid #D8D3C8; border-top-color: var(--ink); border-radius: 50%;
+             display: inline-block; animation: spin .8s linear infinite; vertical-align: -3px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+
+  /* Bottle stickers: the round colour + number that goes on each bottle */
+  .badge { display: inline-grid; place-items: center; width: 36px; height: 36px; min-width: 36px; border-radius: 50%; color: #fff;
+           font: 800 18px var(--font); flex: none; }
+  .c-red { background: var(--red); } .c-blue { background: var(--blue); } .c-green { background: var(--green); }
+  .c-orange { background: var(--orange); } .c-purple { background: var(--purple); }
+
+  /* ---------- Step 2: what was read ---------- */
+  .review { display: grid; gap: 10px; }
+  .review .item { border-radius: 22px; padding: 16px; background: var(--soft-2); display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; }
+  .review .item.status-check { background: #FFF1EC; }
+  .review .item > div:first-child { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .review img { width: 116px; height: 78px; object-fit: cover; border-radius: 12px; }
+  .r-title { font: 800 21px/1.25 var(--font); }
+  .r-sum { color: var(--ink-2); font-size: 17px; margin-top: 2px; }
+  .review .notice { display: inline-block; border-radius: 16px; padding: 6px 14px; font-size: 16px; font-weight: 700; margin: 10px 8px 0 0; background: #fff; }
+  .review .notice.warn { background: var(--warn-bg); }
+  .review .notice.ok { background: var(--ok-bg); }
+  details { margin-top: 10px; }
+  details summary { cursor: pointer; font-size: 16px; font-weight: 700; width: fit-content; padding: 10px 0; }
+  details[open] summary { margin-bottom: 8px; }
+  .kv { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 3px 12px; font-size: 17px; margin: 0; }
+  .kv dt { color: var(--ink-2); } .kv dd { margin: 0; font-weight: 700; }
+  .fix { background: #fff; border-radius: 18px; padding: 14px 16px; margin-top: 12px; color: var(--warn); }
+  .fix .row { margin-top: 8px; }
+  .fix .row.tight { margin-top: 0; gap: 6px; flex-wrap: nowrap; max-width: 280px; }
+  .fix .row.tight select { flex: 1; min-width: 0; padding: 10px 8px; }
+  .fix input[type=number] { width: 84px; flex: none; }
+  .fix input[type=text] { width: 100%; max-width: 260px; }
+  .fix .hint { color: var(--warn); margin: 6px 0 0; }
+
+  /* ---------- Step 3 tabs: pills, like the language choice ---------- */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .tabs button { min-height: 46px; padding: 8px 18px; font-size: 17px; }
+  .tabs button[aria-selected=true] { background: var(--ink); color: #fff; }
+
+  /* ---------- The clock: one big bright block per time of day ---------- */
+  .clock { display: grid; gap: 10px; }
+  .clock > h2 { font-size: 28px; margin: 0 0 2px; }
+  .slot { border-radius: 26px; padding: 16px 18px 18px; }
+  .slot-morning { background: var(--sky-morning); }
+  .slot-noon { background: var(--sky-noon); }
+  .slot-evening { background: var(--sky-evening); }
+  .slot-bedtime { background: var(--sky-bedtime); color: var(--night-ink); }
+  .slot .when { display: flex; align-items: baseline; gap: 10px; }
+  .slot .when svg { order: 3; margin-left: auto; width: 36px; height: 36px; align-self: center; }
+  .slot .time { font: 900 50px/1 var(--font); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .slot .label { font: 800 21px/1.2 var(--font); }
+  .slot .meds { display: grid; gap: 8px; margin-top: 12px; }
+  .slot.empty .meds { margin-top: 6px; font-weight: 700; opacity: .75; }
+  .slot.empty .meds .how { font-size: 18px; }
+  .med { display: flex; gap: 14px; align-items: center; }
+  .slot .med { background: rgba(255, 255, 255, .88); border-radius: 18px; padding: 12px 14px; color: var(--ink); }
+  .slot .med .badge { width: 42px; height: 42px; min-width: 42px; font-size: 21px; }
+  .med .name { font: 800 20px/1.2 var(--font); }
+  .med .how { font: 600 18px/1.3 var(--font); color: var(--ink-2); }
+  .med .note { font-size: 15px; color: var(--ink-2); }
+  .box { border-radius: 26px; padding: 16px 18px; background: var(--soft); }
+  .box h3 { margin: 0 0 10px; font-size: 20px; }
+  .box .med + .med { margin-top: 12px; }
+  .box.check { background: var(--warn-bg); color: var(--warn); }
+  .box.check .med .how { color: var(--warn); }
+  .box.about { background: var(--soft-2); }
+  /* Read aloud: one big button for the whole clock, a round one on each time of day, and the block being read gets a frame. */
+  .speak-row { margin: 2px 0 4px; }
+  button.speak-all { background: var(--ink); color: #fff; font-size: 20px; min-height: 60px; padding: 12px 26px 12px 20px; }
+  button.speak-all:hover { background: #000; }
+  button.speak svg { width: 28px; height: 28px; flex: none; }
+  button.speak.on { background: var(--warn); color: #fff; }
+  .slot .when .speak-slot { order: 4; align-self: center; width: 52px; height: 52px; padding: 0; justify-content: center;
+                            background: rgba(255, 255, 255, .88); color: var(--ink); }
+  .slot .when .speak-slot.on { background: var(--warn); color: #fff; }
+  .slot .when .speak svg { order: 0; margin: 0; width: 28px; height: 28px; }
+  .slot.speaking { box-shadow: 0 0 0 5px var(--ink); }
+  .voice-note { margin: 8px 0 0; color: var(--warn); }
+  /* "What do I take now?": the current time of day, big, at the top of the clock */
+  .now-card { border-radius: 26px; padding: 16px 18px 18px; margin: 4px 0 6px; border: 4px solid var(--ink); }
+  .now-card .now-head { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+  .now-card .now-kind { font: 800 22px/1.2 var(--font); }
+  .now-card .now-when .time { font: 900 40px/1 var(--font); font-variant-numeric: tabular-nums; }
+  .now-card .now-when .label { font: 800 20px/1.2 var(--font); }
+  .now-card .meds { display: grid; gap: 8px; margin-top: 12px; }
+  .taken-btn { width: 100%; margin-top: 14px; min-height: 64px; border-radius: 20px; border: 4px solid var(--ink);
+    background: #fff; color: var(--ink); font: 900 26px/1.1 var(--font); cursor: pointer; }
+  .taken-btn:focus-visible, .taken-undo:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+  .taken-done { margin-top: 14px; border-radius: 20px; background: #e3f5e6; border: 3px solid #1d6b34; color: #12401f; padding: 12px 14px; }
+  .taken-done.again { background: #fde8e4; border-color: #a3271a; color: #5c140c; }
+  .family-status { margin-top: 8px; font-weight: 800; }
+  .family-status.failed, .family-status.ended { color: #8a4b00; }
+  .family-alert { border: 2px solid #25D366; border-radius: 14px; padding: 4px 12px 12px; margin: 6px 0 14px; }
+  .family-alert h3 { margin: 10px 0 4px; font-size: 19px; }
+  .family-alert label.consent { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; font-size: 17px; }
+  .family-alert label.consent input { width: 24px; height: 24px; flex: none; }
+  .family-alert .button-link { font-size: 15px; color: var(--ink-2); margin: 0 0 12px; }
+  .ics-steps { margin: 6px 0 4px; padding-left: 22px; font-size: 16px; }
+  .ics-steps li { margin: 3px 0; }
+  .family-alert .next-step { margin: 12px 0; }
+  .family-alert .next-step .next-title { font-weight: 800; font-size: 18px; margin: 0 0 8px; }
+  .family-alert .next-step .hint { margin: 8px 0 0; }
+  .family-alert .button-link code { user-select: all; word-break: break-all; font-size: 14px; }
+  .taken-done .taken-at { font: 900 26px/1.2 var(--font); }
+  .taken-done .taken-dont { font: 700 19px/1.35 var(--font); margin-top: 4px; }
+  .taken-undo { margin-top: 8px; background: none; border: none; padding: 6px 0; min-height: 0; color: inherit;
+    text-decoration: underline; font: 600 15px/1.2 var(--font); cursor: pointer; }
+  .taken-chip { font: 800 14px/1 var(--font); background: #e3f5e6; color: #12401f; border: 2px solid #1d6b34;
+    border-radius: 999px; padding: 4px 8px; white-space: nowrap; }
+  .now-card .med { background: rgba(255, 255, 255, .9); border-radius: 18px; padding: 12px 14px; color: var(--ink); }
+  .now-card .speak-slot { width: 56px; height: 56px; min-height: 56px; padding: 0; justify-content: center;
+                          background: rgba(255, 255, 255, .9); color: var(--ink); flex: none; }
+  .now-card .speak-slot.on { background: var(--warn); color: #fff; }
+  .now-card.slot-bedtime .now-kind, .now-card.slot-bedtime .now-when { color: var(--night-ink); }
+  .saved-bar { background: var(--ok-bg); color: var(--ok); border-radius: 18px; padding: 12px 16px; margin: 0 0 12px; font-size: 17px; }
+  .saved-bar p { margin: 0 0 8px; }
+  .saved-bar .hint { color: var(--ok); margin: 8px 0 0; }
+  .saved-bar button { min-height: 44px; font-size: 16px; padding: 8px 16px; background: #fff; }
+  .saved-bar button.danger { color: var(--warn); }
+  .when-note { margin: 4px 0 8px; font-size: 16px; color: var(--ink-2); }
+  .as-needed-note b { font-weight: 800; }
+  button.link-btn { min-height: 0; padding: 2px 4px; background: none; color: var(--focus); font: 700 16px var(--font);
+                    text-decoration: underline; border-radius: 6px; }
+  button.link-btn:hover { background: none; }
+  .box.when.flash { box-shadow: 0 0 0 4px var(--focus); transition: box-shadow .3s; }
+  .box.notdaily { border: 3px dashed var(--ink-2); }
+  button.back-btn { margin: 8px 0; min-height: 48px; font-size: 17px; }
+  .times-box { margin: 0 0 14px; padding: 10px 14px; border-radius: 18px; background: var(--soft); font-size: 17px; }
+  .times-box summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+  .times-row { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 10px; margin: 8px 0; }
+  .times-row input { font-size: 22px; font-weight: 700; padding: 6px 10px; border-radius: 12px; border: 2px solid var(--ink-2); min-height: 48px; }
+  .times-box .row button:first-child { background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: 10px 22px;
+    min-height: 48px; font-size: 17px; font-weight: 700; }
+  .times-msg.warn { color: var(--warn); font-weight: 700; }
+  .times-msg.ok { color: var(--ok); font-weight: 700; }
+  .saved-bar .save-failed { color: var(--warn); }
+  @media (prefers-reduced-motion: reduce) { .box.when.flash { transition: none; } }
+  .box.herb { background: #FFF1C9; color: #5C3D00; font: 700 18px/1.4 var(--font); }
+  .sticker-hint { margin: 0; padding: 2px 6px; font-size: 16px; color: var(--ink-2); }
+
+  .alarm-box { margin-top: 14px; padding: 18px; border-radius: 26px; background: var(--ink); color: #fff;
+               display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .alarm-box h3 { margin: 0 0 4px; font-size: 20px; }
+  .alarm-box p { margin: 0; color: #D8D3C8; font-size: 16px; max-width: 34em; }
+  .alarm-box button.primary { background: var(--sky-morning); color: var(--ink); }
+  .alarm-box button.primary:hover { background: #FFB81A; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 18px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 700; font-size: 16px; }
+  .week { overflow-x: auto; border-radius: 22px; background: var(--soft-2); padding: 6px; }
+  .week table { min-width: 640px; }
+  .week th, .week td { text-align: center; border-bottom: 0; }
+  .week tbody th { text-align: left; white-space: nowrap; color: var(--ink); border-radius: 14px; }
+  .week td .badge { width: 28px; height: 28px; min-width: 28px; font-size: 14px; margin: 3px; }
+  .week tr.slot-morning th { background: var(--sky-morning); }
+  .week tr.slot-noon th { background: var(--sky-noon); }
+  .week tr.slot-evening th { background: var(--sky-evening); }
+  .week tr.slot-bedtime th { background: var(--sky-bedtime); color: var(--night-ink); }
+  .week tr[class^="slot-"] { background: none; }
+  .today { background: #FFF3CC; border-radius: 12px; }
+  .panel-title { font-size: 24px; margin: 0 0 4px; }
+
+  textarea { width: 100%; min-height: 280px; font: 17px/1.5 var(--font); padding: 14px; border: 2px solid var(--line); border-radius: 18px; color: var(--ink); }
+  .chat { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+  .bubble { padding: 12px 16px; max-width: 88%; white-space: pre-wrap; font-size: 18px; border-radius: 20px; }
+  .bubble.user { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 6px; }
+  .bubble.assistant { align-self: flex-start; background: var(--soft); border-bottom-left-radius: 6px; }
+  .bubble.assistant .speak-answer { display: flex; margin-top: 8px; width: 48px; height: 48px; min-height: 48px; padding: 0;
+                                  justify-content: center; background: #fff; color: var(--ink); white-space: normal; }
+  .bubble.assistant .speak-answer.on { background: var(--warn); color: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* Speaking mode: a big microphone button; a ring while it listens */
+  button.mic { min-height: 60px; padding: 10px 20px 10px 14px; background: var(--sky-morning); font-size: 18px; }
+  button.mic svg { width: 30px; height: 30px; flex: none; }
+  button.mic.on { background: var(--warn); color: #fff; box-shadow: 0 0 0 0 rgba(138, 43, 18, .5); animation: listening 1.4s infinite; }
+  @keyframes listening { 70% { box-shadow: 0 0 0 14px rgba(138, 43, 18, 0); } 100% { box-shadow: 0 0 0 0 rgba(138, 43, 18, 0); } }
+  @media (prefers-reduced-motion: reduce) { button.mic.on { animation: none; } }
+  .mic-note { font-size: 15px; margin: 6px 0 0; }
+  .ask-note { margin: 8px 0 0; }
+  .chips button { font-size: 16px; font-weight: 600; min-height: 44px; padding: 8px 16px; background: var(--soft-2); border: 2px solid var(--line); }
+
+  footer { color: var(--ink-2); font-size: 15px; padding: 8px 16px 40px; }
+  footer p { margin: 0 0 4px; max-width: 46em; }
+  footer p.ai-check { color: var(--ink); font-weight: 700; }
+
+  @media (max-width: 560px) {
+    .masthead h1 { font-size: 32px; }
+    .masthead p { font-size: 18px; }
+    .step h2 { font-size: 24px; }
+    .slot { padding: 14px 14px 16px; border-radius: 22px; }
+    .slot .time { font-size: 44px; }
+    /* Phones: number and photo in a row on top, the text, warnings and form use the card's full width. */
+    .review .item { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .review .item > div:first-child { flex-direction: row; align-items: center; }
+    .review img { width: 72px; height: 50px; }
+    .kv { grid-template-columns: 108px minmax(0, 1fr); }
+  }
+  @media print {
+    body { background: #fff; }
+    body * { visibility: hidden; }
+    #printable, #printable * { visibility: visible; }
+    #printable { position: absolute; left: 0; top: 0; width: 100%; }
+    .slot, .box, .badge, .slot .med { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <h1>Jam Ubat</h1>
+    </div>
+    <p>Snap the medicine labels. Get one simple clock, in the language you read.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="notConnected" class="notice warn" hidden>This page is not connected to its AI service yet (config.js is empty).</div>
+
+  <section id="langGate" class="lang-gate" hidden>
+    <h2 class="lang-gate-title">
+      <span lang="ms">Pilih bahasa</span>
+      <span lang="zh">请选择语言</span>
+      <span lang="ta">மொழியைத் தேர்ந்தெடுக்கவும்</span>
+      <span lang="en">Choose your language</span>
+      <span lang="tl">Piliin ang wika</span>
+    </h2>
+    <div id="langChoices" class="lang-choices"></div>
+  </section>
+
+  <section id="today" class="home" hidden aria-live="polite"></section>
+
+  <section class="step" id="stepInput">
+    <div class="step-head"><span class="step-no">1</span><h2>Add the medicine labels</h2>
+      <button id="guideBtn" class="guide-link" type="button">How to use</button></div>
+    <fieldset class="langs" id="lang">
+      <legend>Clock language</legend>
+      <div class="lang-options">
+        <label><input type="radio" name="lang" value="ms"><span lang="ms">Bahasa Melayu</span></label>
+        <label><input type="radio" name="lang" value="zh"><span lang="zh">中文</span><small>Chinese</small></label>
+        <label><input type="radio" name="lang" value="ta"><span lang="ta">தமிழ்</span><small>Tamil</small></label>
+        <label><input type="radio" name="lang" value="en" checked><span lang="en">English</span></label>
+        <label><input type="radio" name="lang" value="id"><span lang="id">Bahasa Indonesia</span></label>
+        <label><input type="radio" name="lang" value="tl"><span lang="tl">Tagalog</span></label>
+      </div>
+    </fieldset>
+    <p class="hint" id="photoHint">Up to 10 medicines. <b>Cover the name and IC first.</b> Photos are not kept.</p>
+    <div class="row">
+      <label class="btn btn-camera" for="cameraInput" tabindex="0" role="button">📷 Take a photo</label>
+      <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+      <label class="btn" for="fileInput" tabindex="0" role="button">Choose photos</label>
+      <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      <input id="boxInput" type="file" accept="image/*" hidden>
+      <button id="demoBtn" class="btn-sample" type="button">Try 5 sample labels</button>
+      <button id="demoFiveBtn" class="btn-sample" type="button">Try: 5 labels in 1 photo</button>
+    </div>
+    <div id="thumbs" class="thumbs"></div>
+    <div class="row" style="margin-top:14px">
+      <button id="goBtn" class="primary" type="button" disabled>Make the medicine clock</button>
+    </div>
+    <div id="runStatus" class="notice info" hidden></div>
+  </section>
+
+  <section class="step" id="stepReview" hidden>
+    <div class="step-head"><span class="step-no">2</span><h2>Check what was read</h2></div>
+    <p id="reviewTally" class="notice info" aria-live="polite"></p>
+    <div id="review" class="review"></div>
+    <div class="row" style="margin-top:14px"><button id="openToday" class="primary" type="button">✓ Checked: open today's clock</button></div>
+  </section>
+
+  <section class="view" id="clockView" hidden>
+    <div class="view-head no-print">
+      <button class="back-btn-top" type="button" data-go="home">←</button>
+      <h2 id="clockViewTitle">Whole day</h2>
+      <select id="clockLang" aria-label="Clock language"></select>
+    </div>
+    <div id="printable"></div>
+    <div class="row no-print" style="margin-top:12px">
+      <button id="printBtn" type="button">Print or save the clock</button>
+    </div>
+    <details class="fam no-print" id="famPillbox"><summary></summary><div id="weekOut"></div></details>
+  </section>
+
+  <section class="view" id="stepOutput" hidden>
+    <div class="view-head no-print">
+      <button class="back-btn-top" type="button" data-go="home">←</button>
+      <h2 id="familyTitle">Family</h2>
+    </div>
+    <div id="famWeek" class="fam-week no-print"></div>
+
+    <details class="fam no-print" id="famAsk"><summary></summary>
+      <div id="chips" class="chips"></div>
+      <div id="chat" class="chat"></div>
+      <form id="askForm" class="row">
+        <button id="micBtn" class="mic" type="button" aria-pressed="false" hidden></button>
+        <input id="askInput" type="text" maxlength="2000" required pattern=".*\S.*" placeholder="Ask about these medicines" style="flex:1;min-width:220px">
+        <button id="askBtn" class="primary" type="submit">Ask</button>
+      </form>
+      <p id="askNote" class="hint ask-note">Answers are made by AI from your labels and can be wrong. Check with your pharmacist or doctor.</p>
+      <p id="micNote" class="hint mic-note" hidden></p>
+    </details>
+
+    <details class="fam no-print" id="famShare"><summary></summary>
+      <div id="familyAlert" class="family-alert" hidden></div>
+      <div class="row" style="margin:6px 0 12px"><button id="sendGrandmaBtn" class="primary" type="button"></button></div>
+      <textarea id="waText" readonly></textarea>
+      <div class="row" style="margin-top:10px">
+        <button id="copyBtn" type="button">Copy message</button>
+        <a id="waLink" class="btn" target="_blank" rel="noopener">Open WhatsApp</a>
+      </div>
+    </details>
+    <details class="fam no-print" id="famMeds"><summary></summary>
+      <div id="medsList" class="meds-list"></div>
+      <div class="row" style="margin-top:10px">
+        <button id="addMedBtn" type="button">➕</button>
+        <button id="checkMedBtn" type="button">🔍</button>
+      </div>
+      <div id="refillOut"></div>
+    </details>
+
+    <details class="fam no-print" id="famRemind"><summary></summary>
+      <div class="alarm-box">
+        <div>
+          <h3>Phone alarms</h3>
+          <p>Every medicine time for 30 days, plus refill days. Saved in the phone's calendar, not online.</p>
+          <ol id="icsSteps" class="ics-steps"></ol>
+          <p class="hint" id="icsHint" role="status" aria-live="polite"></p>
+        </div>
+        <button id="icsBtn" class="primary" type="button">Add alarms to phone calendar</button>
+      </div>
+      <div id="timesBox"></div>
+      <div class="alarm-box" id="buttonBox" hidden>
+        <div>
+          <h3>Medicine button (demo device)</h3>
+          <p>For a grandparent who can't use a phone: send today's medicine times to the Jam Ubat button by Bluetooth. It speaks at each time, and she presses it after taking her medicine.</p>
+          <p class="hint" id="buttonStatus" role="status" aria-live="polite"></p>
+        </div>
+        <button id="buttonBtn" type="button">Send to the medicine button</button>
+      </div>
+    </details>
+
+
+
+    <div id="savedBar" class="saved-bar no-print" hidden></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Not medical advice. Follow your pharmacist and doctor. Emergency: 999.</p>
+  <p id="aiCheck" class="ai-check">AI reads the labels and can be wrong. Check each medicine against its label, or ask the pharmacist.</p>
+  <p id="photoNote">Your clock is kept only on this phone. Label photos are not saved.</p>
+  <p id="aiCredit">AI by Amazon Bedrock. Team Innovibe, UTS, for AWS CendekiAwan 2026.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="ics.js"></script>
+<script src="speech.js"></script>
+<script src="now.js"></script>
+<script src="taken.js"></script>
+<script src="device.js"></script>
+<script src="tour.js"></script>
+<script src="demokey.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

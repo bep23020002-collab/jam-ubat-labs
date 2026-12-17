@@ -1,0 +1,3886 @@
+{
+"source": "Formulari Ubat-Ubatan HEBHK Bil. 1/2026, Jabatan Kesihatan Negeri Johor (Ministry of Health Malaysia)",
+"url": "https://jknjohor.moh.gov.my/hebhk/images/2026/farmasidoc/Formulari_Ubat-Ubatan_HEBHK_Bil.12026.pdf",
+"retrieved": "2026-12-07",
+"note": "Generic names, strengths and dosage forms only, parsed by tools/parse_formulary.py. A hospital list: not every medicine sold in Malaysia.",
+"medicines": {
+"ABACAVIR": {
+"strengths": [
+"300mg",
+"600mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ACETATE)": {
+"strengths": [
+"250mcg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"ACETAZOLAMIDE": {
+"strengths": [
+"250mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ACETIC ACID": {
+"strengths": [
+"10%",
+"2%",
+"5%"
+],
+"forms": [
+"lotion",
+"solution"
+]
+},
+"ACETYLCYSTEINE": {
+"strengths": [
+"200mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"ACETYLSALICYLIC ACID": {
+"strengths": [
+"100mg",
+"150mg",
+"300mg",
+"75mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ACID": {
+"strengths": [
+"334mg/5ml"
+],
+"forms": [
+"solution"
+]
+},
+"ACRIFLAVINE": {
+"strengths": [
+"0.1%"
+],
+"forms": [
+"lotion"
+]
+},
+"ACYCLOVIR": {
+"strengths": [
+"200mg",
+"200mg/5ml",
+"250mg",
+"3%",
+"800mg"
+],
+"forms": [
+"injection",
+"ointment",
+"suspension",
+"tablet"
+]
+},
+"ADAPALENE": {
+"strengths": [
+"0.1%"
+],
+"forms": [
+"gel"
+]
+},
+"ADENOSINE": {
+"strengths": [
+"3mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"AGOMELATINE": {
+"strengths": [
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ALBENDAZOLE": {
+"strengths": [
+"200mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ALCOHOL": {
+"strengths": [
+"70%"
+],
+"forms": [
+"solution"
+]
+},
+"ALENDRONATE": {
+"strengths": [
+"70mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ALFACALCIDOL": {
+"strengths": [
+"0.25mcg",
+"1mcg",
+"2mcg/ml"
+],
+"forms": [
+"capsule",
+"drops",
+"injection"
+]
+},
+"ALFUZOSIN": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ALLOPURINOL": {
+"strengths": [
+"300mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ALPRAZOLAM": {
+"strengths": [
+"0.5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ALPROSTADIL": {
+"strengths": [
+"500mcg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"ALTEPLASE": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"injection"
+]
+},
+"AMIKACIN": {
+"strengths": [
+"125mg/ml",
+"250mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"AMINOPHYLLINE": {
+"strengths": [
+"25mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"AMIODARONE": {
+"strengths": [
+"200mg",
+"50mg/ml"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"AMISULPRIDE": {
+"strengths": [
+"100mg",
+"400mg"
+],
+"forms": [
+"tablet"
+]
+},
+"AMITRIPTYLINE": {
+"strengths": [
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"AMLODIPINE": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"AMOXICILLIN": {
+"strengths": [
+"125mg",
+"1g",
+"500mg"
+],
+"forms": [
+"capsule",
+"injection",
+"syrup",
+"tablet"
+]
+},
+"AMPHOTERICIN B": {
+"strengths": [
+"0.15%",
+"50mg"
+],
+"forms": [
+"drops",
+"injection"
+]
+},
+"AMPICILLIN": {
+"strengths": [
+"500mg"
+],
+"forms": [
+"injection"
+]
+},
+"ANASTROZOLE": {
+"strengths": [
+"1mg"
+],
+"forms": [
+"tablet"
+]
+},
+"APIXABAN": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ARIPIPRAZOLE": {
+"strengths": [
+"10mg",
+"400mg"
+],
+"forms": [
+"powder",
+"tablet"
+]
+},
+"ARTEMETHER": {
+"strengths": [
+"20mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ARTESUNATE": {
+"strengths": [
+"60mg"
+],
+"forms": [
+"injection"
+]
+},
+"ASCORBIC ACID": {
+"strengths": [
+"100mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ASENAPINE": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ATENOLOL": {
+"strengths": [
+"100mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ATOMOXETINE HCI": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"capsule"
+]
+},
+"ATORVASTATIN": {
+"strengths": [
+"20mg",
+"80mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ATRACURIUM": {
+"strengths": [
+"10mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"ATROPINE": {
+"strengths": [
+"0.025mg",
+"1%",
+"1mg/ml"
+],
+"forms": [
+"drops",
+"injection",
+"tablet"
+]
+},
+"AZATHIOPRINE": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"AZITHROMYCIN": {
+"strengths": [
+"200mg/5ml",
+"250mg",
+"500mg"
+],
+"forms": [
+"granules",
+"injection",
+"tablet"
+]
+},
+"BACLOFEN": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"BENZATHINE PENICILLIN": {
+"strengths": [
+"2.4miu"
+],
+"forms": [
+"injection"
+]
+},
+"BENZHEXOL": {
+"strengths": [
+"2mg"
+],
+"forms": [
+"tablet"
+]
+},
+"BENZOYL PEROXIDE": {
+"strengths": [
+"5%"
+],
+"forms": [
+"gel"
+]
+},
+"BENZYDAMINE": {
+"strengths": [
+"0.15%"
+],
+"forms": [
+"solution"
+]
+},
+"BENZYL BENZOATE": {
+"strengths": [
+"25%"
+],
+"forms": [
+"emulsion"
+]
+},
+"BETAMETHASONE": {
+"strengths": [
+"0.1%"
+],
+"forms": [
+"cream"
+]
+},
+"BIMATOPROST": {
+"strengths": [
+"0.01%"
+],
+"forms": [
+"solution"
+]
+},
+"BIPOLAR MOOD DISORDER (UKK)": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"BISACODYL": {
+"strengths": [
+"10mg",
+"5mg"
+],
+"forms": [
+"suppository",
+"tablet"
+]
+},
+"BISOPROLOL": {
+"strengths": [
+"2.5mg",
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"BREXPIPRAZOLE": {
+"strengths": [
+"4mg"
+],
+"forms": [
+"tablet"
+]
+},
+"BRIMONIDINE": {
+"strengths": [
+"0.2%"
+],
+"forms": [
+"suspension"
+]
+},
+"BROMAZEPAM": {
+"strengths": [
+"3mg"
+],
+"forms": [
+"tablet"
+]
+},
+"BROMHEXINE": {
+"strengths": [
+"4mg/2ml",
+"4mg/5ml",
+"8mg"
+],
+"forms": [
+"injection",
+"solution",
+"tablet"
+]
+},
+"BROMOCRIPTINE": {
+"strengths": [
+"2.5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"BUDESONIDE": {
+"strengths": [
+"160mcg",
+"1mg/2ml",
+"200mcg/dose",
+"64mcg"
+],
+"forms": [
+"inhalation",
+"solution",
+"spray"
+]
+},
+"BUPIVACAINE": {
+"strengths": [
+"0.5%"
+],
+"forms": [
+"injection"
+]
+},
+"CABERGOLINE": {
+"strengths": [
+"0.5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CAFFEINE": {
+"strengths": [
+"20mg/ml"
+],
+"forms": [
+"syrup"
+]
+},
+"CALAMINE WITH": {
+"strengths": [
+"2%",
+"4%"
+],
+"forms": [
+"lotion"
+]
+},
+"CALCITRIOL": {
+"strengths": [
+"0.25mcg"
+],
+"forms": [
+"capsule"
+]
+},
+"CALCIUM CARBONATE": {
+"strengths": [
+"500mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CALCIUM GLUCONATE": {
+"strengths": [
+"10%"
+],
+"forms": [
+"injection"
+]
+},
+"CALCIUM LACTATE": {
+"strengths": [
+"300mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CAPTOPRIL": {
+"strengths": [
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CARBACHOL": {
+"strengths": [
+"0.01%"
+],
+"forms": [
+"solution"
+]
+},
+"CARBAMAZEPINE": {
+"strengths": [
+"100mg/5ml",
+"200mg"
+],
+"forms": [
+"syrup",
+"tablet"
+]
+},
+"CARBAMIDE (UREA)": {
+"strengths": [
+"10%"
+],
+"forms": [
+"cream"
+]
+},
+"CARBETOCIN": {
+"strengths": [
+"100mcg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"CARBIMAZOLE": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CEFAZOLIN": {
+"strengths": [
+"1g"
+],
+"forms": [
+"injection"
+]
+},
+"CEFEPIME": {
+"strengths": [
+"1g"
+],
+"forms": [
+"injection"
+]
+},
+"CEFOPERAZONE": {
+"strengths": [
+"1g"
+],
+"forms": [
+"injection"
+]
+},
+"CEFOTAXIME": {
+"strengths": [
+"1g"
+],
+"forms": [
+"injection"
+]
+},
+"CEFTAZIDIME": {
+"strengths": [
+"1g",
+"5%"
+],
+"forms": [
+"drops",
+"injection"
+]
+},
+"CEFTRIAXONE": {
+"strengths": [
+"1g"
+],
+"forms": [
+"injection"
+]
+},
+"CEFUROXIME": {
+"strengths": [
+"1.5g",
+"750mg"
+],
+"forms": [
+"injection"
+]
+},
+"CEFUROXIME AXETIL": {
+"strengths": [
+"125mg",
+"125mg/5ml"
+],
+"forms": [
+"suspension",
+"tablet"
+]
+},
+"CELECOXIB": {
+"strengths": [
+"200mg"
+],
+"forms": [
+"capsule"
+]
+},
+"CEPHALEXIN": {
+"strengths": [
+"250mg"
+],
+"forms": [
+"capsule"
+]
+},
+"CETIRIZINE": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CETRIMIDE": {
+"strengths": [
+"2%"
+],
+"forms": [
+"lotion"
+]
+},
+"CHARCOAL, ACTIVATED": {
+"strengths": [
+"50g"
+],
+"forms": [
+"granules"
+]
+},
+"CHLORAL HYDRATE": {
+"strengths": [
+"200mg/5ml"
+],
+"forms": [
+"mixture"
+]
+},
+"CHLORAMPHENICOL": {
+"strengths": [
+"0.5%",
+"1%",
+"5%"
+],
+"forms": [
+"drops",
+"ointment"
+]
+},
+"CHLORHEXIDINE": {
+"strengths": [
+"0.05%"
+],
+"forms": [
+"gel"
+]
+},
+"CHLORHEXIDINE GLUCONATE": {
+"strengths": [
+"1%",
+"2%",
+"5%"
+],
+"forms": [
+"cream",
+"solution"
+]
+},
+"CHLOROFORM": {
+"strengths": [
+"30%"
+],
+"forms": [
+"solution"
+]
+},
+"CHLORPHENIRAMINE": {
+"strengths": [
+"4mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CHLORPROMAZINE": {
+"strengths": [
+"100mg",
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CHOLECALCIFEROL": {
+"strengths": [
+"5600iu"
+],
+"forms": [
+"tablet"
+]
+},
+"CICLOSPORIN": {
+"strengths": [
+"25mg",
+"50mg/ml"
+],
+"forms": [
+"capsule",
+"injection"
+]
+},
+"CINACALCET": {
+"strengths": [
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CINNARIZINE": {
+"strengths": [
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CIPROFLOXACIN": {
+"strengths": [
+"0.3%",
+"200mg/100ml",
+"250mg"
+],
+"forms": [
+"injection",
+"solution",
+"tablet"
+]
+},
+"CLARITHROMYCIN": {
+"strengths": [
+"250mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CLINDAMYCIN": {
+"strengths": [
+"300mg"
+],
+"forms": [
+"capsule"
+]
+},
+"CLOBAZAM": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CLOBETASOL": {
+"strengths": [
+"0.05%"
+],
+"forms": [
+"cream",
+"ointment"
+]
+},
+"CLOBETASONE BUTYRATE": {
+"strengths": [
+"0.05%"
+],
+"forms": [
+"cream"
+]
+},
+"CLOFAZIMINE": {
+"strengths": [
+"100mg"
+],
+"forms": [
+"capsule"
+]
+},
+"CLOMIPHENE": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CLOMIPRAMINE": {
+"strengths": [
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CLONAZEPAM": {
+"strengths": [
+"2mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CLOPIDOGREL": {
+"strengths": [
+"75mg"
+],
+"forms": [
+"tablet"
+]
+},
+"CLOTRIMAZOLE": {
+"strengths": [
+"1%",
+"500mg"
+],
+"forms": [
+"solution",
+"tablet"
+]
+},
+"CLOXACILLIN": {
+"strengths": [
+"125mg/5ml",
+"500mg"
+],
+"forms": [
+"capsule",
+"injection",
+"suspension"
+]
+},
+"CLOZAPINE": {
+"strengths": [
+"100mg",
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"COAL TAR": {
+"strengths": [
+"2%",
+"3%"
+],
+"forms": [
+"ointment"
+]
+},
+"COLCHICINE": {
+"strengths": [
+"0.5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"COMPLEX": {
+"strengths": [
+"20mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"CYANOCOBALAMIN": {
+"strengths": [
+"1mg"
+],
+"forms": [
+"injection"
+]
+},
+"CYCLOPENTOLATE": {
+"strengths": [
+"0.2%",
+"1%"
+],
+"forms": [
+"drops"
+]
+},
+"CYPROTERONE": {
+"strengths": [
+"2mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DABIGATRAN ETEXILATE": {
+"strengths": [
+"150mg"
+],
+"forms": [
+"capsule"
+]
+},
+"DACLATASVIR": {
+"strengths": [
+"60mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DANAZOL": {
+"strengths": [
+"200mg"
+],
+"forms": [
+"capsule"
+]
+},
+"DANTROLENE": {
+"strengths": [
+"20mg"
+],
+"forms": [
+"injection"
+]
+},
+"DAPAGLIFLOZIN": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DAPSONE": {
+"strengths": [
+"100mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DEFERASIROX": {
+"strengths": [
+"360mg",
+"90mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DEFERIPRONE": {
+"strengths": [
+"500mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DENOSUMAB IN": {
+"strengths": [
+"1.0ml"
+],
+"forms": [
+"solution"
+]
+},
+"DESMOPRESSIN": {
+"strengths": [
+"120mcg",
+"4mcg/ml"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"DESVENLAFAXINE": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DEXAMETHASONE": {
+"strengths": [
+"0.5mg",
+"4mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DEXTROSE": {
+"strengths": [
+"10%",
+"20%",
+"4.23%",
+"5%",
+"50%"
+],
+"forms": [
+"injection"
+]
+},
+"DIAZEPAM": {
+"strengths": [
+"5mg",
+"5mg/ml"
+],
+"forms": [
+"injection",
+"solution",
+"tablet"
+]
+},
+"DICLOFENAC": {
+"strengths": [
+"1%",
+"12.5mg",
+"50mg",
+"75mg/3ml"
+],
+"forms": [
+"gel",
+"injection",
+"suppository",
+"tablet"
+]
+},
+"DIENOGEST": {
+"strengths": [
+"2mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DIGOXIN": {
+"strengths": [
+"0.25mg",
+"250mcg/ml"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"DILTIAZEM": {
+"strengths": [
+"100mg",
+"30mg"
+],
+"forms": [
+"capsule",
+"tablet"
+]
+},
+"DIOSMIN": {
+"strengths": [
+"450mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DIPYRIDAMOLE": {
+"strengths": [
+"75mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DOBUTAMINE": {
+"strengths": [
+"12.5mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"DOLUTEGRAVIR": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DOMPERIDONE": {
+"strengths": [
+"1mg/ml"
+],
+"forms": [
+"suspension"
+]
+},
+"DONEPEZIL": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DOPAMINE": {
+"strengths": [
+"40mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"DORZOLAMIDE": {
+"strengths": [
+"2%"
+],
+"forms": [
+"solution"
+]
+},
+"DOXAZOSIN": {
+"strengths": [
+"4mg"
+],
+"forms": [
+"tablet"
+]
+},
+"DOXYCYCLINE": {
+"strengths": [
+"100mg"
+],
+"forms": [
+"capsule"
+]
+},
+"DULAGLUTIDE": {
+"strengths": [
+"1.5mg"
+],
+"forms": [
+"injection"
+]
+},
+"DULOXETINE": {
+"strengths": [
+"30mg",
+"60mg"
+],
+"forms": [
+"capsule"
+]
+},
+"DUTASTERIDE": {
+"strengths": [
+"0.5mg"
+],
+"forms": [
+"capsule"
+]
+},
+"DYDROGESTERONE": {
+"strengths": [
+"10mg",
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"EFAVIRENZ": {
+"strengths": [
+"200mg",
+"600mg"
+],
+"forms": [
+"tablet"
+]
+},
+"EMPAGLIFLOZIN": {
+"strengths": [
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ENALAPRIL": {
+"strengths": [
+"20mg",
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ENOXAPARIN": {
+"strengths": [
+"40mg",
+"60mg"
+],
+"forms": [
+"injection"
+]
+},
+"ENTECAVIR": {
+"strengths": [
+"0.5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"EPERISONE": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"EPHEDRINE": {
+"strengths": [
+"30mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"ESCITALOPRAM": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ESMOLOL": {
+"strengths": [
+"10mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"ESOMEPRAZOLE": {
+"strengths": [
+"40mg"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"ESTRADIOL": {
+"strengths": [
+"1mg",
+"2mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ETHAMBUTOL": {
+"strengths": [
+"100mg",
+"275mg",
+"400mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ETHINYLOESTRADIOL": {
+"strengths": [
+"0.035mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ETHYL CHLORIDE": {
+"strengths": [
+"100ml"
+],
+"forms": [
+"spray"
+]
+},
+"ETOMIDATE": {
+"strengths": [
+"20mg/10ml"
+],
+"forms": [
+"injection"
+]
+},
+"ETORICOXIB": {
+"strengths": [
+"120mg",
+"90mg"
+],
+"forms": [
+"tablet"
+]
+},
+"EVEROLIMUS": {
+"strengths": [
+"0.25mg",
+"0.75mg"
+],
+"forms": [
+"tablet"
+]
+},
+"EXEMESTANE": {
+"strengths": [
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"EZETIMIBE": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"FEBUXOSTAT": {
+"strengths": [
+"80mg"
+],
+"forms": [
+"tablet"
+]
+},
+"FELODIPINE": {
+"strengths": [
+"10mg",
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"FENOFIBRATE": {
+"strengths": [
+"145mg"
+],
+"forms": [
+"tablet"
+]
+},
+"FENOTEROL": {
+"strengths": [
+"50mcg/dose"
+],
+"forms": [
+"inhaler"
+]
+},
+"FENTANYL": {
+"strengths": [
+"50mcg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"FERRIC DERISOMALTOSE": {
+"strengths": [
+"100mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"FERROUS": {
+"strengths": [
+"200mg"
+],
+"forms": [
+"tablet"
+]
+},
+"FINASTERIDE": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"FLUCONAZOLE": {
+"strengths": [
+"0.2%",
+"100mg",
+"2mg/ml"
+],
+"forms": [
+"capsule",
+"drops",
+"injection"
+]
+},
+"FLUDROCORTISONE": {
+"strengths": [
+"0.1mg"
+],
+"forms": [
+"tablet"
+]
+},
+"FLUMAZENIL": {
+"strengths": [
+"0.1mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"FLUNARIZINE": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"capsule"
+]
+},
+"FLUOROMETHOLONE": {
+"strengths": [
+"0.1%"
+],
+"forms": [
+"suspension"
+]
+},
+"FLUOXETINE": {
+"strengths": [
+"20mg"
+],
+"forms": [
+"capsule"
+]
+},
+"FLUTICASONE": {
+"strengths": [
+"125mcg",
+"250mcg",
+"50mcg"
+],
+"forms": [
+"inhalation"
+]
+},
+"FLUVOXAMINE": {
+"strengths": [
+"100mg",
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"FOLIC ACID": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"FOLINATE)": {
+"strengths": [
+"10mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"FONDAPARINUX": {
+"strengths": [
+"2.5mg"
+],
+"forms": [
+"injection"
+]
+},
+"FORMOTEROL": {
+"strengths": [
+"4.5mcg"
+],
+"forms": [
+"inhalation"
+]
+},
+"FRUSEMIDE": {
+"strengths": [
+"10mg/ml",
+"40mg"
+],
+"forms": [
+"injection",
+"solution",
+"tablet"
+]
+},
+"FUSIDATE": {
+"strengths": [
+"250mg"
+],
+"forms": [
+"tablet"
+]
+},
+"FUSIDIC ACID": {
+"strengths": [
+"1%",
+"2%"
+],
+"forms": [
+"cream",
+"drops"
+]
+},
+"GABAPENTIN": {
+"strengths": [
+"300mg"
+],
+"forms": [
+"capsule"
+]
+},
+"GANCICLOVIR": {
+"strengths": [
+"50mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"GEMFIBROZIL": {
+"strengths": [
+"300mg"
+],
+"forms": [
+"capsule"
+]
+},
+"GENTAMICIN": {
+"strengths": [
+"0.1%",
+"0.3%",
+"0.9%",
+"40mg/ml"
+],
+"forms": [
+"cream",
+"drops",
+"injection"
+]
+},
+"GLICLAZIDE": {
+"strengths": [
+"30mg",
+"80mg"
+],
+"forms": [
+"tablet"
+]
+},
+"GLUCAGON (LYOPHILISED)": {
+"strengths": [
+"1mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"GLYCEROL": {
+"strengths": [
+"50%"
+],
+"forms": [
+"solution"
+]
+},
+"GLYCERYL TRINITRATE": {
+"strengths": [
+"0.2%",
+"0.5mg",
+"5mg/ml"
+],
+"forms": [
+"injection",
+"ointment",
+"tablet"
+]
+},
+"GLYCINE": {
+"strengths": [
+"45mg"
+],
+"forms": [
+"tablet"
+]
+},
+"GLYCOPYRROLATE": {
+"strengths": [
+"200mcg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"GLYCOPYRRONIUM": {
+"strengths": [
+"50mcg"
+],
+"forms": [
+"inhalation"
+]
+},
+"GOSERELIN": {
+"strengths": [
+"3.6mg"
+],
+"forms": [
+"injection"
+]
+},
+"GRANISETRON": {
+"strengths": [
+"1mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"GRISEOFULVIN": {
+"strengths": [
+"125mg"
+],
+"forms": [
+"tablet"
+]
+},
+"HALOPERIDOL": {
+"strengths": [
+"1.5mg",
+"5mg",
+"5mg/ml"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"HEPARIN": {
+"strengths": [
+"5000units/ml",
+"50units"
+],
+"forms": [
+"injection"
+]
+},
+"HUMAN SHORT ACTING": {
+"strengths": [
+"100iu/ml"
+],
+"forms": [
+"injection"
+]
+},
+"HYDRALAZINE": {
+"strengths": [
+"20mg"
+],
+"forms": [
+"injection"
+]
+},
+"HYDROCHLOROTHIAZIDE": {
+"strengths": [
+"12.5mg",
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"HYDROCORTISONE": {
+"strengths": [
+"1%",
+"10mg"
+],
+"forms": [
+"cream",
+"drops",
+"tablet"
+]
+},
+"HYDROGEN PEROXIDE": {
+"strengths": [
+"6%"
+],
+"forms": [
+"solution"
+]
+},
+"HYDROXYUREA": {
+"strengths": [
+"500mg"
+],
+"forms": [
+"capsule"
+]
+},
+"HYOSCINE N-BUTYLBROMIDE": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"IBUPROFEN": {
+"strengths": [
+"200mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ICHTHAMMOL GLYCERIN": {
+"strengths": [
+"10%"
+],
+"forms": [
+"drops"
+]
+},
+"IMATINIB": {
+"strengths": [
+"400mg"
+],
+"forms": [
+"tablet"
+]
+},
+"IMIPENEM": {
+"strengths": [
+"500mg"
+],
+"forms": [
+"injection"
+]
+},
+"INDAPAMIDE": {
+"strengths": [
+"2.5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"INDOMETHACIN": {
+"strengths": [
+"25mg"
+],
+"forms": [
+"capsule"
+]
+},
+"INJECTION": {
+"strengths": [
+"2%"
+],
+"forms": [
+"injection"
+]
+},
+"INSULIN ASPART": {
+"strengths": [
+"100iu/ml"
+],
+"forms": [
+"injection"
+]
+},
+"INSULIN GLARGINE": {
+"strengths": [
+"300iu/3ml"
+],
+"forms": [
+"injection"
+]
+},
+"IPRATROPIUM": {
+"strengths": [
+"0.025%",
+"20mcg"
+],
+"forms": [
+"inhaler",
+"solution"
+]
+},
+"IRON DEXTRAN": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"injection"
+]
+},
+"ISONIAZID": {
+"strengths": [
+"100mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ISOSORBIDE DINITRATE": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ISOTRETINOIN": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"capsule"
+]
+},
+"ITOPRIDE": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ITRACONAZOLE": {
+"strengths": [
+"100mg"
+],
+"forms": [
+"capsule"
+]
+},
+"IVABRADINE": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"KETAMINE": {
+"strengths": [
+"10mg/ml",
+"50mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"KETOCONAZOLE": {
+"strengths": [
+"2%",
+"200mg"
+],
+"forms": [
+"shampoo",
+"tablet"
+]
+},
+"LABETALOL": {
+"strengths": [
+"100mg",
+"5mg/ml"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"LACTULOSE": {
+"strengths": [
+"3.35g/5ml"
+],
+"forms": [
+"liquid"
+]
+},
+"LAMIVUDINE": {
+"strengths": [
+"100mg",
+"150mg",
+"300mg"
+],
+"forms": [
+"tablet"
+]
+},
+"LAMOTRIGINE": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"LATANOPROST": {
+"strengths": [
+"0.005%"
+],
+"forms": [
+"drops"
+]
+},
+"LEMBOREXANT": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"LETROZOLE": {
+"strengths": [
+"2.5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"LEVETIRACETAM": {
+"strengths": [
+"100mg/ml",
+"500mg"
+],
+"forms": [
+"injection",
+"solution",
+"tablet"
+]
+},
+"LEVOBUPIVACAINE": {
+"strengths": [
+"5mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"LEVODOPA": {
+"strengths": [
+"100mg",
+"200mg"
+],
+"forms": [
+"capsule",
+"tablet"
+]
+},
+"LEVOFLOXACIN": {
+"strengths": [
+"0.5%",
+"500mg"
+],
+"forms": [
+"injection",
+"solution",
+"tablet"
+]
+},
+"LEVONORGESTREL": {
+"strengths": [
+"1.5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"LEVOTHYROXINE": {
+"strengths": [
+"100mcg",
+"50mcg"
+],
+"forms": [
+"tablet"
+]
+},
+"LIDOCAINE": {
+"strengths": [
+"25mg"
+],
+"forms": [
+"cream"
+]
+},
+"LIGNOCAINE": {
+"strengths": [
+"2%"
+],
+"forms": [
+"gel"
+]
+},
+"LIGNOCAINE (LIDOCAINE)": {
+"strengths": [
+"10%"
+],
+"forms": [
+"spray"
+]
+},
+"LINEZOLID": {
+"strengths": [
+"2mg/ml",
+"600mg"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"LITHIUM CARBONATE": {
+"strengths": [
+"300mg"
+],
+"forms": [
+"tablet"
+]
+},
+"LOPERAMIDE": {
+"strengths": [
+"2mg"
+],
+"forms": [
+"capsule"
+]
+},
+"LOPINAVIR": {
+"strengths": [
+"200mg"
+],
+"forms": [
+"tablet"
+]
+},
+"LORATADINE": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"LOSARTAN": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"MAGNESIUM": {
+"strengths": [
+"2.5g",
+"25%",
+"50%"
+],
+"forms": [
+"injection",
+"lotion",
+"powder"
+]
+},
+"MALEATE": {
+"strengths": [
+"0.5mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"MANNITOL": {
+"strengths": [
+"10%",
+"20%"
+],
+"forms": [
+"injection"
+]
+},
+"MECLOZINE": {
+"strengths": [
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"MECOBALAMIN": {
+"strengths": [
+"500mcg"
+],
+"forms": [
+"tablet"
+]
+},
+"MEFENAMIC ACID": {
+"strengths": [
+"250mg"
+],
+"forms": [
+"capsule"
+]
+},
+"MELOXICAM": {
+"strengths": [
+"7.5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"MEMANTINE HCI": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"MEROPENEM": {
+"strengths": [
+"1g",
+"500mg"
+],
+"forms": [
+"injection"
+]
+},
+"MESALAZINE": {
+"strengths": [
+"500mg"
+],
+"forms": [
+"tablet"
+]
+},
+"METFORMIN": {
+"strengths": [
+"500mg"
+],
+"forms": [
+"tablet"
+]
+},
+"METHADONE": {
+"strengths": [
+"5mg/ml"
+],
+"forms": [
+"syrup"
+]
+},
+"METHANESULPHONATE": {
+"strengths": [
+"0.5g"
+],
+"forms": [
+"injection"
+]
+},
+"METHOTREXATE": {
+"strengths": [
+"2.5mg",
+"25mg/ml"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"METHYL SALICYLATE": {
+"strengths": [
+"25%"
+],
+"forms": [
+"ointment"
+]
+},
+"METHYLATED SPIRIT": {
+"strengths": [
+"70%"
+],
+"forms": [
+"lotion",
+"solution"
+]
+},
+"METHYLDOPA": {
+"strengths": [
+"250mg"
+],
+"forms": [
+"tablet"
+]
+},
+"METHYLENE BLUE": {
+"strengths": [
+"0.5%"
+],
+"forms": [
+"injection"
+]
+},
+"METHYLPHENIDATE": {
+"strengths": [
+"10mg",
+"20mg"
+],
+"forms": [
+"capsule",
+"tablet"
+]
+},
+"METOCLOPRAMIDE": {
+"strengths": [
+"10mg",
+"1mg/ml",
+"5mg/ml"
+],
+"forms": [
+"injection",
+"syrup",
+"tablet"
+]
+},
+"METOPROLOL": {
+"strengths": [
+"100mg"
+],
+"forms": [
+"tablet"
+]
+},
+"METRONIDAZOLE": {
+"strengths": [
+"200mg",
+"200mg/5ml",
+"500mg/100ml"
+],
+"forms": [
+"injection",
+"suspension",
+"tablet"
+]
+},
+"MICAFUNGIN": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"injection"
+]
+},
+"MICONAZOLE": {
+"strengths": [
+"2%"
+],
+"forms": [
+"cream"
+]
+},
+"MIDAZOLAM": {
+"strengths": [
+"15mg/3ml",
+"5mg/ml",
+"7.5mg"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"MINOCYCLINE": {
+"strengths": [
+"100mg"
+],
+"forms": [
+"capsule"
+]
+},
+"MINOXIDIL": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"MIRABEGRON": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"MIRTAZAPINE": {
+"strengths": [
+"15mg",
+"30mg"
+],
+"forms": [
+"tablet"
+]
+},
+"MISOPROSTOL": {
+"strengths": [
+"200mcg"
+],
+"forms": [
+"tablet"
+]
+},
+"MODIFIED FLUID GELATIN": {
+"strengths": [
+"4%"
+],
+"forms": [
+"injection"
+]
+},
+"MOMETASONE FUROATE": {
+"strengths": [
+"0.1%",
+"50mcg"
+],
+"forms": [
+"cream",
+"spray"
+]
+},
+"MONTELUKAST": {
+"strengths": [
+"10mg",
+"4mg"
+],
+"forms": [
+"granules",
+"tablet"
+]
+},
+"MORPHINE": {
+"strengths": [
+"10mg/5ml",
+"10mg/ml"
+],
+"forms": [
+"injection",
+"solution"
+]
+},
+"MOXIFLOXACIN": {
+"strengths": [
+"0.5%"
+],
+"forms": [
+"solution"
+]
+},
+"MUPIROCIN": {
+"strengths": [
+"2%"
+],
+"forms": [
+"ointment"
+]
+},
+"MYCOPHENOLATE": {
+"strengths": [
+"180mg",
+"360mg"
+],
+"forms": [
+"tablet"
+]
+},
+"MYCOPHENOLATE MOFETIL": {
+"strengths": [
+"250mg",
+"500mg"
+],
+"forms": [
+"tablet"
+]
+},
+"NALOXONE": {
+"strengths": [
+"0.4mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"NALTREXONE": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"NATAMYCIN": {
+"strengths": [
+"5%"
+],
+"forms": [
+"suspension"
+]
+},
+"NEOMYCIN": {
+"strengths": [
+"0.5%",
+"5mg"
+],
+"forms": [
+"cream",
+"drops"
+]
+},
+"NEVIRAPINE": {
+"strengths": [
+"200mg"
+],
+"forms": [
+"tablet"
+]
+},
+"NIFEDIPINE": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"NITROFURANTOIN": {
+"strengths": [
+"100mg"
+],
+"forms": [
+"tablet"
+]
+},
+"NYSTATIN": {
+"strengths": [
+"100,000units/g",
+"100,000units/ml"
+],
+"forms": [
+"cream",
+"suspension"
+]
+},
+"OCTREOTIDE": {
+"strengths": [
+"0.1mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"OFLOXACIN": {
+"strengths": [
+"0.3%",
+"100mg"
+],
+"forms": [
+"solution",
+"tablet"
+]
+},
+"OLANZAPINE": {
+"strengths": [
+"10mg",
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"OLODATEROL": {
+"strengths": [
+"2.5mcg"
+],
+"forms": [
+"inhalation"
+]
+},
+"OMEPRAZOLE": {
+"strengths": [
+"20mg",
+"40mg"
+],
+"forms": [
+"capsule",
+"injection"
+]
+},
+"ONDANSETRON": {
+"strengths": [
+"2mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"OSELTAMIVIR": {
+"strengths": [
+"60mg/5ml",
+"75mg"
+],
+"forms": [
+"capsule",
+"suspension"
+]
+},
+"OXYMETAZOLINE": {
+"strengths": [
+"0.025%",
+"0.05%"
+],
+"forms": [
+"spray"
+]
+},
+"OXYTOCIN": {
+"strengths": [
+"10units/ml",
+"5units"
+],
+"forms": [
+"injection"
+]
+},
+"PALIPERIDONE": {
+"strengths": [
+"100mg",
+"150mg",
+"6mg",
+"75mg"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"PAMIDRONATE": {
+"strengths": [
+"30mg"
+],
+"forms": [
+"injection"
+]
+},
+"PANTOPRAZOLE": {
+"strengths": [
+"40mg"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"PANTOTHENATE, FOLIC ACID": {
+"strengths": [
+"800mcg"
+],
+"forms": [
+"tablet"
+]
+},
+"PARACETAMOL": {
+"strengths": [
+"10mg/ml",
+"125mg",
+"250mg",
+"250mg/5ml",
+"500mg"
+],
+"forms": [
+"solution",
+"suppository",
+"syrup",
+"tablet"
+]
+},
+"PARECOXIB": {
+"strengths": [
+"40mg"
+],
+"forms": [
+"injection"
+]
+},
+"PENTOXIFYLLINE": {
+"strengths": [
+"400mg"
+],
+"forms": [
+"tablet"
+]
+},
+"PERINDOPRIL": {
+"strengths": [
+"4mg"
+],
+"forms": [
+"tablet"
+]
+},
+"PERMETHRIN": {
+"strengths": [
+"5%"
+],
+"forms": [
+"lotion"
+]
+},
+"PERPHENAZINE": {
+"strengths": [
+"4mg"
+],
+"forms": [
+"tablet"
+]
+},
+"PETHIDINE": {
+"strengths": [
+"100mg/2ml",
+"50mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"PHENOBARBITONE": {
+"strengths": [
+"30mg"
+],
+"forms": [
+"tablet"
+]
+},
+"PHENOXYMETHYL PENICILLIN": {
+"strengths": [
+"125mg"
+],
+"forms": [
+"tablet"
+]
+},
+"PHENYLEPHRINE": {
+"strengths": [
+"0.5%",
+"1%",
+"10mg/ml"
+],
+"forms": [
+"drops",
+"injection",
+"spray"
+]
+},
+"PHENYLEPHRINE HCI": {
+"strengths": [
+"2.5%"
+],
+"forms": [
+"drops"
+]
+},
+"PHENYTOIN": {
+"strengths": [
+"100mg",
+"125mg/5ml",
+"50mg/ml"
+],
+"forms": [
+"capsule",
+"injection",
+"suspension"
+]
+},
+"PHOSPHATE": {
+"strengths": [
+"0.1%",
+"4mg/ml"
+],
+"forms": [
+"drops",
+"injection"
+]
+},
+"PILOCARPINE": {
+"strengths": [
+"2%"
+],
+"forms": [
+"drops"
+]
+},
+"PIPERACILLIN": {
+"strengths": [
+"4g"
+],
+"forms": [
+"injection"
+]
+},
+"POSACONAZOLE": {
+"strengths": [
+"100mg"
+],
+"forms": [
+"tablet"
+]
+},
+"POTASSIUM": {
+"strengths": [
+"3g/10ml"
+],
+"forms": [
+"mixture"
+]
+},
+"POTASSIUM CHLORIDE": {
+"strengths": [
+"1g/10ml",
+"600mg"
+],
+"forms": [
+"injection",
+"mixture",
+"tablet"
+]
+},
+"POVIDONE IODINE": {
+"strengths": [
+"10%"
+],
+"forms": [
+"solution"
+]
+},
+"PRALIDOXIME": {
+"strengths": [
+"25mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"PRAVASTATIN": {
+"strengths": [
+"20mg"
+],
+"forms": [
+"tablet"
+]
+},
+"PRAZOSIN": {
+"strengths": [
+"1mg",
+"2mg",
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"PREDNISOLONE": {
+"strengths": [
+"1%",
+"5mg"
+],
+"forms": [
+"suspension",
+"tablet"
+]
+},
+"PREGABALIN": {
+"strengths": [
+"75mg"
+],
+"forms": [
+"capsule"
+]
+},
+"PRIMAQUINE": {
+"strengths": [
+"7.5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"PROCHLORPERAZINE": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"PROCYCLIDINE": {
+"strengths": [
+"5mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"PROMETHAZINE": {
+"strengths": [
+"25mg/ml",
+"5mg/5ml"
+],
+"forms": [
+"injection",
+"syrup"
+]
+},
+"PROPARACAINE": {
+"strengths": [
+"0.5%"
+],
+"forms": [
+"drops"
+]
+},
+"PROPOFOL": {
+"strengths": [
+"10mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"PROPRANOLOL": {
+"strengths": [
+"1mg/ml",
+"40mg"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"PROPYLTHIOURACIL": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"PROTAMINE": {
+"strengths": [
+"10mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"PSEUDOEPHEDRINE": {
+"strengths": [
+"30mg",
+"60mg"
+],
+"forms": [
+"syrup",
+"tablet"
+]
+},
+"PYRAZINAMIDE": {
+"strengths": [
+"500mg"
+],
+"forms": [
+"tablet"
+]
+},
+"PYRIDOSTIGMINE": {
+"strengths": [
+"60mg"
+],
+"forms": [
+"tablet"
+]
+},
+"PYRIDOXINE": {
+"strengths": [
+"10mg",
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"PYRIMETHAMINE": {
+"strengths": [
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"QUETIAPINE": {
+"strengths": [
+"100mg",
+"200mg",
+"25mg",
+"300mg",
+"400mg"
+],
+"forms": [
+"tablet"
+]
+},
+"RALOXIFENE": {
+"strengths": [
+"60mg"
+],
+"forms": [
+"tablet"
+]
+},
+"RANITIDINE": {
+"strengths": [
+"25mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"RAVIDASVIR": {
+"strengths": [
+"200mg"
+],
+"forms": [
+"tablet"
+]
+},
+"RECOMBINANT": {
+"strengths": [
+"2000iu",
+"4000iu"
+],
+"forms": [
+"injection"
+]
+},
+"REMIFENTANIL": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"injection"
+]
+},
+"RIBAVIRIN": {
+"strengths": [
+"200mg"
+],
+"forms": [
+"capsule"
+]
+},
+"RIFAMPICIN": {
+"strengths": [
+"150mg",
+"300mg"
+],
+"forms": [
+"capsule",
+"tablet"
+]
+},
+"RISPERIDONE": {
+"strengths": [
+"1mg",
+"1mg/ml",
+"2mg"
+],
+"forms": [
+"solution",
+"tablet"
+]
+},
+"RIVAROXABAN": {
+"strengths": [
+"10mg",
+"15mg",
+"20mg"
+],
+"forms": [
+"tablet"
+]
+},
+"RIVASTIGMINE": {
+"strengths": [
+"1.5mg",
+"3mg",
+"9.5mg"
+],
+"forms": [
+"capsule",
+"patch"
+]
+},
+"ROCURONIUM": {
+"strengths": [
+"10mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"ROPIVACAINE": {
+"strengths": [
+"2mg/ml",
+"7.5mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"ROSUVASTATIN": {
+"strengths": [
+"20mg"
+],
+"forms": [
+"tablet"
+]
+},
+"SACUBITRIL + VALSARTAN": {
+"strengths": [
+"200mg"
+],
+"forms": [
+"tablet"
+]
+},
+"SACUBITRIL/ VALSARTAN": {
+"strengths": [
+"100mg",
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"SALBUTAMOL": {
+"strengths": [
+"0.5%",
+"0.5mg/ml",
+"100mcg/dose",
+"5mg/5ml"
+],
+"forms": [
+"inhalation",
+"injection",
+"solution"
+]
+},
+"SALICYLIC ACID": {
+"strengths": [
+"2%",
+"20%"
+],
+"forms": [
+"cream",
+"ointment"
+]
+},
+"SELEGILINE": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"SELENIUM SULPHIDE": {
+"strengths": [
+"2.5%"
+],
+"forms": [
+"shampoo"
+]
+},
+"SERTRALINE": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"SEVELAMER": {
+"strengths": [
+"800mg"
+],
+"forms": [
+"tablet"
+]
+},
+"SILDENAFIL": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"SILVER NITRATE": {
+"strengths": [
+"10%"
+],
+"forms": [
+"lotion"
+]
+},
+"SILVER SULPHADIAZINE": {
+"strengths": [
+"1%"
+],
+"forms": [
+"cream"
+]
+},
+"SIMVASTATIN": {
+"strengths": [
+"10mg",
+"40mg"
+],
+"forms": [
+"tablet"
+]
+},
+"SODIUM": {
+"strengths": [
+"500mg",
+"6%"
+],
+"forms": [
+"solution"
+]
+},
+"SODIUM BICARBONATE": {
+"strengths": [
+"5%",
+"8.4%"
+],
+"forms": [
+"drops",
+"injection"
+]
+},
+"SODIUM CHLORIDE": {
+"strengths": [
+"0.18%",
+"0.45%",
+"0.9%",
+"1g/5ml",
+"20%",
+"3%"
+],
+"forms": [
+"drops",
+"injection",
+"lotion",
+"mixture"
+]
+},
+"SODIUM CROMOGLYCATE": {
+"strengths": [
+"2%"
+],
+"forms": [
+"drops"
+]
+},
+"SODIUM HYALURONATE": {
+"strengths": [
+"0.2%"
+],
+"forms": [
+"gel"
+]
+},
+"SODIUM VALPROATE": {
+"strengths": [
+"200mg",
+"200mg/5ml",
+"400mg"
+],
+"forms": [
+"injection",
+"syrup",
+"tablet"
+]
+},
+"SOFOSBUVIR": {
+"strengths": [
+"400mg"
+],
+"forms": [
+"tablet"
+]
+},
+"SOMATROPIN": {
+"strengths": [
+"6mg"
+],
+"forms": [
+"injection"
+]
+},
+"SPIRONOLACTONE": {
+"strengths": [
+"25mg"
+],
+"forms": [
+"tablet"
+]
+},
+"SS B HYPERTENSION": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"STREPTOKINASE": {
+"strengths": [
+"1,500,000iu"
+],
+"forms": [
+"injection"
+]
+},
+"STREPTOMYCIN": {
+"strengths": [
+"1g"
+],
+"forms": [
+"injection"
+]
+},
+"SUCCINATE": {
+"strengths": [
+"0.5g"
+],
+"forms": [
+"injection"
+]
+},
+"SUCRALFATE": {
+"strengths": [
+"1g"
+],
+"forms": [
+"tablet"
+]
+},
+"SUCROFERRIC OXYHYDROXIDE": {
+"strengths": [
+"500mg"
+],
+"forms": [
+"tablet"
+]
+},
+"SUGAMMADEX": {
+"strengths": [
+"100mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"SULBACTAM": {
+"strengths": [
+"500mg"
+],
+"forms": [
+"injection"
+]
+},
+"SULPHAMETHOXAZOLE": {
+"strengths": [
+"400mg"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"SULPHUR": {
+"strengths": [
+"2%"
+],
+"forms": [
+"cream"
+]
+},
+"SULPIRIDE": {
+"strengths": [
+"200mg"
+],
+"forms": [
+"tablet"
+]
+},
+"TACROLIMUS": {
+"strengths": [
+"0.1%",
+"0.5mg",
+"1mg",
+"5mg"
+],
+"forms": [
+"capsule",
+"ointment"
+]
+},
+"TAMOXIFEN": {
+"strengths": [
+"20mg"
+],
+"forms": [
+"tablet"
+]
+},
+"TAMSULOSIN": {
+"strengths": [
+"0.4mg",
+"400mcg"
+],
+"forms": [
+"capsule",
+"tablet"
+]
+},
+"TARTRATE": {
+"strengths": [
+"1mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"TELMISARTAN": {
+"strengths": [
+"40mg",
+"80mg"
+],
+"forms": [
+"tablet"
+]
+},
+"TERAZOSIN": {
+"strengths": [
+"2mg"
+],
+"forms": [
+"tablet"
+]
+},
+"TERBINAFINE": {
+"strengths": [
+"250mg"
+],
+"forms": [
+"tablet"
+]
+},
+"TERBUTALINE": {
+"strengths": [
+"0.5mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"TERLIPRESSIN": {
+"strengths": [
+"1mg"
+],
+"forms": [
+"injection"
+]
+},
+"TESTOSTERONE": {
+"strengths": [
+"250mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"THEOPHYLLINE": {
+"strengths": [
+"250mg"
+],
+"forms": [
+"tablet"
+]
+},
+"THIAMINE": {
+"strengths": [
+"100mg/ml"
+],
+"forms": [
+"injection"
+]
+},
+"THIAMINE MONONITRATE": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"THIOPENTAL": {
+"strengths": [
+"500mg"
+],
+"forms": [
+"injection"
+]
+},
+"TICAGRELOR": {
+"strengths": [
+"90mg"
+],
+"forms": [
+"tablet"
+]
+},
+"TICLOPIDINE": {
+"strengths": [
+"250mg"
+],
+"forms": [
+"tablet"
+]
+},
+"TIMOLOL": {
+"strengths": [
+"0.5%"
+],
+"forms": [
+"drops"
+]
+},
+"TOCILIZUMAB": {
+"strengths": [
+"162mg/0.9ml"
+],
+"forms": [
+"injection"
+]
+},
+"TOPIRAMATE": {
+"strengths": [
+"100mg",
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"TRAMADOL": {
+"strengths": [
+"50mg",
+"50mg/ml"
+],
+"forms": [
+"capsule",
+"injection"
+]
+},
+"TRANEXAMIC ACID": {
+"strengths": [
+"100mg/ml",
+"250mg"
+],
+"forms": [
+"capsule",
+"injection"
+]
+},
+"TRIFLUOPERAZINE": {
+"strengths": [
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"TRIMETAZIDINE": {
+"strengths": [
+"20mg",
+"35mg"
+],
+"forms": [
+"tablet"
+]
+},
+"TRIMETHOPRIM": {
+"strengths": [
+"300mg",
+"40mg/5ml",
+"80mg"
+],
+"forms": [
+"injection",
+"suspension",
+"tablet"
+]
+},
+"TRIPTORELIN": {
+"strengths": [
+"3.75mg"
+],
+"forms": [
+"injection"
+]
+},
+"TRIPTORELINE": {
+"strengths": [
+"11.25mg"
+],
+"forms": [
+"suspension"
+]
+},
+"TROPICAMIDE": {
+"strengths": [
+"1%"
+],
+"forms": [
+"drops"
+]
+},
+"UKK BIPOLAR MOOD DISORDER": {
+"strengths": [
+"20mg"
+],
+"forms": [
+"tablet"
+]
+},
+"UROKINASE": {
+"strengths": [
+"60,000iu"
+],
+"forms": [
+"injection"
+]
+},
+"URSODEOXYCHOLIC ACID": {
+"strengths": [
+"250mg"
+],
+"forms": [
+"capsule"
+]
+},
+"VALPROATE (ER)": {
+"strengths": [
+"500mg"
+],
+"forms": [
+"tablet"
+]
+},
+"VALSARTAN": {
+"strengths": [
+"160mg"
+],
+"forms": [
+"tablet"
+]
+},
+"VANCOMYCIN": {
+"strengths": [
+"5%",
+"500mg"
+],
+"forms": [
+"drops",
+"injection"
+]
+},
+"VASOPRESSIN": {
+"strengths": [
+"20units/ml"
+],
+"forms": [
+"injection"
+]
+},
+"VENLAFAXINE": {
+"strengths": [
+"150mg",
+"75mg"
+],
+"forms": [
+"capsule"
+]
+},
+"VERAPAMIL": {
+"strengths": [
+"2.5mg/ml",
+"40mg"
+],
+"forms": [
+"injection",
+"tablet"
+]
+},
+"VILDAGLIPTIN": {
+"strengths": [
+"50mg"
+],
+"forms": [
+"tablet"
+]
+},
+"VORTIOXETINE": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"WARFARIN": {
+"strengths": [
+"1mg",
+"2mg",
+"3mg",
+"5mg"
+],
+"forms": [
+"tablet"
+]
+},
+"WILLEBRAND FACTOR": {
+"strengths": [
+"250iu"
+],
+"forms": [
+"injection"
+]
+},
+"ZIDOVUDINE": {
+"strengths": [
+"1%",
+"10mg/ml",
+"300mg"
+],
+"forms": [
+"injection",
+"syrup",
+"tablet"
+]
+},
+"ZIPRASIDONE": {
+"strengths": [
+"60mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ZOLEDRONIC ACID": {
+"strengths": [
+"4mg"
+],
+"forms": [
+"injection"
+]
+},
+"ZOLPIDEM": {
+"strengths": [
+"10mg"
+],
+"forms": [
+"tablet"
+]
+},
+"ZUCLOPENTHIXOL": {
+"strengths": [
+"20mg/ml",
+"50mg/ml"
+],
+"forms": [
+"drops",
+"injection"
+]
+}
+}
+}

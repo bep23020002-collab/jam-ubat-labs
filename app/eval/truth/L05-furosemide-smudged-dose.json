@@ -1,0 +1,24 @@
+{
+  "drug_name": "FUROSEMIDE",
+  "strength": "40mg",
+  "form": "tablet",
+  "dose_amount": null,
+  "dose_unit": "tablet",
+  "times_per_day": 1,
+  "printed_times": [
+    "morning"
+  ],
+  "meal": null,
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 30,
+  "dispensed_date": "2026-11-20",
+  "unclear_fields": [
+    "dose_amount"
+  ],
+  "_id": "L05-furosemide-smudged-dose",
+  "_image": "labels/L05-furosemide-smudged-dose.png",
+  "_pii": [],
+  "accept": {}
+}

@@ -1,0 +1,21 @@
+{
+  "drug_name": "三七粉",
+  "strength": null,
+  "form": "other",
+  "dose_amount": 3,
+  "dose_unit": "gram",
+  "times_per_day": 2,
+  "printed_times": [],
+  "meal": "after_food",
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 60,
+  "dispensed_date": "2026-12-05",
+  "unclear_fields": [],
+  "traditional": true,
+  "_id": "T03-sanqi-gram",
+  "_image": "labels/T03-sanqi-gram.png",
+  "_pii": [],
+  "accept": {}
+}

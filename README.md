@@ -4,9 +4,13 @@ Jam Ubat turns photos of Malaysian pharmacy labels into one daily medicine clock
 Bedrock (Claude Haiku 4.5). "Ask Jam Ubat" is a chat that answers only from the family's own labels, with a Bedrock
 Guardrail that blocks dose-change advice and masks Malaysian IC numbers.
 
-This repository holds only the **course lab deliverables**. The app's own code stays in our private repository, so
-the paths inside the documents (for example `backend/jam_ubat/prompts.py`) refer to that repository, and the scripts
-here need it to run.
+**The app we submit for the Grand Finale is in [`app/`](app/)** (added 17 Dec 2026 for the submission form): the web
+app (`app/frontend/`), the Lambda back end (`app/backend/`), the AWS SAM template (`app/infra/template.yaml`), the tests,
+the evaluation on made-up sample labels, the medicine button's firmware and our Kiro specs. It is a clean copy of our
+private repository at the code lock, with no keys, passwords or real personal data (`frontend/config.js` and the
+button's `secrets.h` are written at deploy time and never stored; real label photos never leave our laptop). Live app:
+https://d1zyqmmsa9kfhx.cloudfront.net . The paths in the lab documents below (for example `backend/jam_ubat/prompts.py`)
+are under `app/`.
 
 ## Lab 1: improve the prompt (CRAFT)
 

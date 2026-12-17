@@ -1,0 +1,22 @@
+{
+  "drug_name": "PREDNISOLONE",
+  "strength": "5mg",
+  "form": "tablet",
+  "dose_amount": 2,
+  "dose_unit": "tablet",
+  "times_per_day": 1,
+  "printed_times": [
+    "morning"
+  ],
+  "meal": "after_food",
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": 7,
+  "quantity": 14,
+  "dispensed_date": "2026-11-28",
+  "unclear_fields": [],
+  "_id": "L15-prednisolone",
+  "_image": "labels/L15-prednisolone.png",
+  "_pii": [],
+  "accept": {}
+}

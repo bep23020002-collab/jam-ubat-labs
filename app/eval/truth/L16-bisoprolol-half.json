@@ -1,0 +1,22 @@
+{
+  "drug_name": "BISOPROLOL",
+  "strength": "5mg",
+  "form": "tablet",
+  "dose_amount": 0.5,
+  "dose_unit": "tablet",
+  "times_per_day": 1,
+  "printed_times": [
+    "morning"
+  ],
+  "meal": null,
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 15,
+  "dispensed_date": "2026-12-01",
+  "unclear_fields": [],
+  "_id": "L16-bisoprolol-half",
+  "_image": "labels/L16-bisoprolol-half.png",
+  "_pii": [],
+  "accept": {}
+}

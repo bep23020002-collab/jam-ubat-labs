@@ -1,0 +1,24 @@
+{
+  "drug_name": "METFORMIN",
+  "strength": "500mg",
+  "form": "tablet",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "times_per_day": 2,
+  "printed_times": [
+    "morning",
+    "evening"
+  ],
+  "meal": "after_food",
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 60,
+  "dispensed_date": "2026-12-06",
+  "unclear_fields": [],
+  "traditional": false,
+  "_id": "T05-metformin-chinese",
+  "_image": "labels/T05-metformin-chinese.png",
+  "_pii": [],
+  "accept": {}
+}

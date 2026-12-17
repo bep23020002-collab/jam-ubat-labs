@@ -1,0 +1,20 @@
+{
+  "drug_name": "AMOXICILLIN",
+  "strength": "500mg",
+  "form": "capsule",
+  "dose_amount": 1,
+  "dose_unit": "capsule",
+  "times_per_day": 3,
+  "printed_times": [],
+  "meal": null,
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": 5,
+  "quantity": 15,
+  "dispensed_date": "2026-12-01",
+  "unclear_fields": [],
+  "_id": "L11-amoxicillin",
+  "_image": "labels/L11-amoxicillin.png",
+  "_pii": [],
+  "accept": {}
+}

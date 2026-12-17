@@ -1,0 +1,20 @@
+eval/results/
+__pycache__/
+*.pyc
+.aws/
+.env
+.aws-sam/
+frontend/config.js
+.DS_Store
+.venv/
+eval/real/
+
+# firmware build output
+hardware/firmware/*/build/
+# the button's WiFi name and password (and the taken-hook API key): typed in by hand, never committed
+hardware/firmware/jamubat_button/secrets.h
+hardware/enclosure/gcode/*.gcode
+
+# Vercel trial build output and project link
+.vercel-build/
+.vercel/

@@ -1,0 +1,31 @@
+{
+  "drug_name": "TIMOLOL",
+  "strength": "0.5%",
+  "form": "liquid",
+  "dose_amount": 1,
+  "dose_unit": "drop",
+  "times_per_day": 2,
+  "printed_times": [
+    "morning",
+    "evening"
+  ],
+  "meal": null,
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 1,
+  "dispensed_date": "2026-12-06",
+  "unclear_fields": [],
+  "traditional": false,
+  "_id": "T06-timolol-drops",
+  "_image": "labels/T06-timolol-drops.png",
+  "_pii": [],
+  "accept": {
+    "form": [
+      "other"
+    ],
+    "quantity": [
+      5
+    ]
+  }
+}

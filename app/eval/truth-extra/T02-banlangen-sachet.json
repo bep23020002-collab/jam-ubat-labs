@@ -1,0 +1,24 @@
+{
+  "drug_name": "板蓝根颗粒",
+  "strength": null,
+  "form": "other",
+  "dose_amount": 1,
+  "dose_unit": "sachet",
+  "times_per_day": 2,
+  "printed_times": [
+    "morning",
+    "evening"
+  ],
+  "meal": null,
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 20,
+  "dispensed_date": "2026-12-05",
+  "unclear_fields": [],
+  "traditional": true,
+  "_id": "T02-banlangen-sachet",
+  "_image": "labels/T02-banlangen-sachet.png",
+  "_pii": [],
+  "accept": {}
+}

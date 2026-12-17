@@ -1,0 +1,47 @@
+[
+  {
+    "evidence": {"name_text": "METFORMIN 500mg TABLET", "dose_text": "Makan 1 biji", "frequency_text": "2 kali sehari",
+                 "strength_text": "500mg", "meal_text": "SELEPAS MAKAN", "times_text": "(pagi & malam)"},
+    "drug_name": "METFORMIN", "strength": "500mg", "form": "tablet", "dose_amount": 1, "dose_unit": "tablet",
+    "times_per_day": 2, "printed_times": ["morning", "evening"], "meal": "after_food", "as_needed": false,
+    "traditional": false, "not_daily": false, "max_times_per_day": null, "duration_days": null, "quantity": 60,
+    "dispensed_date": "2026-11-20", "indication": "Untuk kencing manis / For diabetes", "warnings": [],
+    "unclear_fields": []
+  },
+  {
+    "evidence": {"name_text": "AMLODIPINE 5mg TABLET", "dose_text": "Makan 1 biji", "frequency_text": "1 kali sehari",
+                 "strength_text": "5mg", "meal_text": "", "times_text": "pada waktu pagi"},
+    "drug_name": "AMLODIPINE", "strength": "5mg", "form": "tablet", "dose_amount": 1, "dose_unit": "tablet",
+    "times_per_day": 1, "printed_times": ["morning"], "meal": null, "as_needed": false,
+    "traditional": false, "not_daily": false, "max_times_per_day": null, "duration_days": null, "quantity": 30,
+    "dispensed_date": "2026-11-20", "indication": "Darah tinggi / High blood pressure",
+    "warnings": ["Jangan makan dengan jus limau gedang (grapefruit)"], "unclear_fields": []
+  },
+  {
+    "evidence": {"name_text": "SIMVASTATIN 20mg TABLET", "dose_text": "Makan 1 biji", "frequency_text": "1 kali sehari",
+                 "strength_text": "20mg", "meal_text": "", "times_text": "waktu malam sebelum tidur"},
+    "drug_name": "SIMVASTATIN", "strength": "20mg", "form": "tablet", "dose_amount": 1, "dose_unit": "tablet",
+    "times_per_day": 1, "printed_times": ["bedtime"], "meal": null, "as_needed": false,
+    "traditional": false, "not_daily": false, "max_times_per_day": null, "duration_days": null, "quantity": 30,
+    "dispensed_date": "2026-11-20", "indication": "Untuk kolesterol / For cholesterol", "warnings": [],
+    "unclear_fields": []
+  },
+  {
+    "evidence": {"name_text": "PARACETAMOL 500mg TABLET", "dose_text": "Makan 2 biji jika sakit atau demam",
+                 "frequency_text": "sehingga 3 kali sehari", "strength_text": "500mg", "meal_text": "", "times_text": ""},
+    "drug_name": "PARACETAMOL", "strength": "500mg", "form": "tablet", "dose_amount": 2, "dose_unit": "tablet",
+    "times_per_day": null, "printed_times": [], "meal": null, "as_needed": true,
+    "traditional": false, "not_daily": false, "max_times_per_day": 3, "duration_days": null, "quantity": 20,
+    "dispensed_date": "2026-11-20", "indication": "Jika sakit atau demam / For pain or fever",
+    "warnings": ["Jangan melebihi 8 biji sehari / Do not exceed 8 tablets a day"], "unclear_fields": []
+  },
+  {
+    "evidence": {"name_text": "FUROSEMIDE 40mg TABLET", "dose_text": "Makan [unreadable] biji", "frequency_text": "1 kali sehari",
+                 "strength_text": "40mg", "meal_text": "", "times_text": "waktu pagi"},
+    "drug_name": "FUROSEMIDE", "strength": "40mg", "form": "tablet", "dose_amount": null, "dose_unit": "tablet",
+    "times_per_day": 1, "printed_times": ["morning"], "meal": null, "as_needed": false,
+    "traditional": false, "not_daily": false, "max_times_per_day": null, "duration_days": null, "quantity": 30,
+    "dispensed_date": "2026-11-20", "indication": "Untuk bengkak kaki / For leg swelling", "warnings": [],
+    "unclear_fields": ["dose_amount"]
+  }
+]

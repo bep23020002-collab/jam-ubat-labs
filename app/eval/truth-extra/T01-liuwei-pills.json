@@ -1,0 +1,25 @@
+{
+  "drug_name": "六味地黄丸",
+  "strength": null,
+  "form": "other",
+  "dose_amount": 8,
+  "dose_unit": "pill",
+  "times_per_day": 3,
+  "printed_times": [],
+  "meal": "before_food",
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 200,
+  "dispensed_date": "2026-12-05",
+  "unclear_fields": [],
+  "traditional": true,
+  "_id": "T01-liuwei-pills",
+  "_image": "labels/T01-liuwei-pills.png",
+  "_pii": [],
+  "accept": {
+    "form": [
+      "tablet"
+    ]
+  }
+}

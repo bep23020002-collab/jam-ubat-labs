@@ -1,0 +1,24 @@
+{
+  "drug_name": "SALBUTAMOL",
+  "strength": "100mcg",
+  "form": "inhaler",
+  "dose_amount": 2,
+  "dose_unit": "puff",
+  "times_per_day": null,
+  "printed_times": [],
+  "meal": null,
+  "as_needed": true,
+  "max_times_per_day": 4,
+  "duration_days": null,
+  "quantity": 1,
+  "dispensed_date": "2026-11-28",
+  "unclear_fields": [],
+  "_id": "L13-salbutamol-inhaler-photo",
+  "_image": "labels/L13-salbutamol-inhaler-photo.png",
+  "_pii": [],
+  "accept": {
+    "quantity": [
+      200
+    ]
+  }
+}

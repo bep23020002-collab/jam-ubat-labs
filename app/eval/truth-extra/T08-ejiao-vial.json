@@ -1,0 +1,30 @@
+{
+  "drug_name": "复方阿胶浆",
+  "strength": null,
+  "form": "liquid",
+  "dose_amount": 1,
+  "dose_unit": "vial",
+  "times_per_day": 3,
+  "printed_times": [],
+  "meal": null,
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 12,
+  "dispensed_date": "2026-12-12",
+  "unclear_fields": [],
+  "traditional": true,
+  "_id": "T08-ejiao-vial",
+  "_image": "labels/T08-ejiao-vial.png",
+  "_pii": [],
+  "accept": {
+    "drug_name": [
+      "复方阿胶浆（口服液）",
+      "复方阿胶浆口服液"
+    ],
+    "strength": [
+      "20ml",
+      "20ml/支"
+    ]
+  }
+}

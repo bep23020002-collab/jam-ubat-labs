@@ -1,0 +1,864 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Jam Ubat - medicine clock for Malaysian families. Website on S3 + CloudFront,
+  API Gateway + Lambda (Python 3.13), AI on Amazon Bedrock. Region ap-southeast-5.
+
+Parameters:
+  ModelId:
+    Type: String
+    Default: global.anthropic.claude-haiku-4-5-20251001-v1:0
+    Description: Bedrock inference profile used to read labels, translate notes and answer questions.
+  CalendarSecret:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: >
+      Key that seals the short-lived iPhone calendar addresses (CalendarFunction). Give a fresh random value at each
+      deploy, e.g. --parameter-overrides CalendarSecret=$(openssl rand -hex 32); never write it in a file.
+  AlertEmail:
+    Type: String
+    AllowedPattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    ConstraintDescription: Must be an email address.
+    Description: >
+      Who gets an email when one of the 4 CloudWatch alarms goes off (Amazon SNS). Give it at deploy, e.g.
+      --parameter-overrides AlertEmail=you@example.com; never write the real address in a file. Then click
+      "Confirm subscription" in the first email from AWS, or no alarm email arrives.
+  LabelGuardrail:
+    Type: String
+    AllowedValues: ["on", "off"]
+    Default: "on"
+    Description: >
+      Light content filters (ReadGuardrail) on the label reading, its double-check transcription and the translation
+      of printed notes. "off" = the functions get an empty guardrail ID and call Bedrock without it (roll back by
+      redeploying with LabelGuardrail=off; nothing else changes).
+  RateLimitWaf:
+    Type: String
+    AllowedValues: ["on", "off"]
+    Default: "off"
+    Description: >
+      Off by default since 16 Dec (Alvin's choice; checklist C3: no fixed fee while idle). "on" = AWS WAF in front of
+      the API with ONE rule: an IP address sending more than 500 requests in 5 minutes is blocked for a while. Fixed
+      cost about US$6 a month (US$5 web ACL + US$1 rule, charged by the hour) + US$0.60 per million requests.
+  CircuitBreaker:
+    Type: String
+    AllowedValues: ["on", "off"]
+    Default: "on"
+    Description: >
+      When a usage alarm fires, BreakerFunction slows ONLY the public key (0.2 requests/s, burst 1) for an hour, emails
+      AlertTopic and puts it back by itself (EventBridge Scheduler, one-time). The demo key is never touched. No cost
+      while idle. "off" removes the function, its topic and its role.
+  WhatsAppAlert:
+    Type: String
+    AllowedValues: ["on", "off"]
+    Default: "off"
+    Description: >
+      The family WhatsApp alert (.kiro/specs/whatsapp-taken-alert): "on" makes the family-link table and lets
+      FamilyFunction send ONE template message per "I've taken it" (sender: WhatsAppSender). "off" (the default): no
+      table, no permission to send or to read the token, and the app hides the Family box.
+      REDEPLOY.md "Turn on the WhatsApp alert".
+  WhatsAppSender:
+    Type: String
+    AllowedValues: ["meta", "aws"]
+    Default: "meta"
+    Description: >
+      meta = Meta's WhatsApp Cloud API (e.g. Meta's free test number; token read at run time from the SSM SecureString
+      named in WhatsAppTokenParameter). aws = AWS End User Messaging Social (a number linked in the AWS console).
+  WhatsAppMetaPhoneNumberId:
+    Type: String
+    Default: ""
+    AllowedPattern: "^[0-9]*$"
+    Description: >
+      sender=meta - the "Phone number ID" on Meta's WhatsApp > API Setup page (digits; the sending number's id, not a
+      phone number). Not secret.
+  WhatsAppTokenParameter:
+    Type: String
+    Default: /jamubat/whatsapp-token
+    AllowedPattern: "^/[A-Za-z0-9_./-]+$"
+    Description: >
+      sender=meta - the NAME of the SSM SecureString (default key aws/ssm) holding Meta's access token. Alvin stores the
+      token himself with aws ssm put-parameter (REDEPLOY.md); it is never in the template, git, the chat or the logs.
+  MetaApiVersion:
+    Type: String
+    Default: v22.0
+    AllowedPattern: "^v[0-9]+\\.[0-9]+$"
+    Description: Graph API version in the address (sender=meta) or metaApiVersion (sender=aws), e.g. v22.0.
+  WhatsAppFallbackTemplate:
+    Type: String
+    Default: ""
+    Description: >
+      Until WhatsAppTemplate is approved. "text" = plan B: the same words as a free-form text message ("Jam Ubat update:
+      the morning medicine was marked as taken at 08:05. No reply is needed."); Meta delivers it only within 24 hours after the family phone last
+      wrote to our number, so send "hi" from it before a demo. A template name = that template with NO variables
+      (e.g. Meta's hello_world). Empty = WhatsAppTemplate with the time of day and the time.
+  WhatsAppFallbackLanguage:
+    Type: String
+    Default: en_US
+    Description: Meta's language code of the fallback template (hello_world is en_US).
+  WhatsAppPhoneNumberArn:
+    Type: String
+    Default: ""
+    AllowedPattern: "^(arn:aws:social-messaging:[a-z0-9-]+:[0-9]{12}:phone-number-id/[0-9a-zA-Z]+)?$"
+    Description: >
+      sender=aws - the sending number linked in AWS End User Messaging Social (console > WhatsApp > phone numbers:
+      its ARN). Not secret.
+  WhatsAppTemplate:
+    Type: String
+    Default: jamubat_taken
+    Description: >
+      The approved Utility template on Meta, body: Jam Ubat update: the {{1}} medicine was marked as taken at {{2}}. No reply is needed.
+  WhatsAppTemplateLanguage:
+    Type: String
+    Default: en
+    Description: Meta's language code of that template, e.g. en, ms or zh_CN (one language).
+  WhatsAppRecipient:
+    Type: String
+    NoEcho: true
+    Default: ""
+    AllowedPattern: "^(\\+[1-9][0-9]{7,14})?$"
+    Description: >
+      The ONE family phone that gets the messages, e.g. +60123456789 (verified with Meta, and agreeing). Give it at
+      deploy; never write the real number in a file. Requests never carry a number; logs never show it.
+  WhatsAppRecipientLabel:
+    Type: String
+    Default: Family phone
+    Description: What the app shows instead of the number, e.g. "Team phone 2".
+  WhatsAppDailyLimit:
+    Type: Number
+    Default: 40
+    MinValue: 1
+    MaxValue: 1000
+    Description: At most this many WhatsApp messages a day in all (cost guard).
+
+Conditions:
+  UseLabelGuardrail: !Equals [!Ref LabelGuardrail, "on"]
+  UseWhatsAppAlert: !Equals [!Ref WhatsAppAlert, "on"]
+  UseMetaSender: !And [!Condition UseWhatsAppAlert, !Equals [!Ref WhatsAppSender, "meta"]]
+  UseAwsSender: !And [!Condition UseWhatsAppAlert, !Equals [!Ref WhatsAppSender, "aws"]]
+  UseRateLimitWaf: !Equals [!Ref RateLimitWaf, "on"]
+  UseCircuitBreaker: !Equals [!Ref CircuitBreaker, "on"]
+
+Rules:
+  WhatsAppAlertNeedsRecipient:   # fail at the change set, before anything changes
+    RuleCondition: !Equals [!Ref WhatsAppAlert, "on"]
+    Assertions:
+      - Assert: !Not [!Equals [!Ref WhatsAppRecipient, ""]]
+        AssertDescription: WhatsAppAlert=on needs WhatsAppRecipient, the one family phone (+60...).
+  MetaSenderNeedsPhoneNumberId:
+    RuleCondition: !And [!Equals [!Ref WhatsAppAlert, "on"], !Equals [!Ref WhatsAppSender, "meta"]]
+    Assertions:
+      - Assert: !Not [!Equals [!Ref WhatsAppMetaPhoneNumberId, ""]]
+        AssertDescription: WhatsAppSender=meta needs WhatsAppMetaPhoneNumberId (Meta > WhatsApp > API Setup).
+  AwsSenderNeedsArn:
+    RuleCondition: !And [!Equals [!Ref WhatsAppAlert, "on"], !Equals [!Ref WhatsAppSender, "aws"]]
+    Assertions:
+      - Assert: !Not [!Equals [!Ref WhatsAppPhoneNumberArn, ""]]
+        AssertDescription: WhatsAppSender=aws needs WhatsAppPhoneNumberArn (End User Messaging Social console).
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64]
+    CodeUri: ../backend/
+    Timeout: 25          # API Gateway stops waiting at 29 seconds
+    MemorySize: 512
+    Tracing: Active      # AWS X-Ray: see where time goes (Bedrock call, double-check, plan)
+    Environment:
+      Variables:
+        MODEL_ID: !Ref ModelId
+        ALLOWED_ORIGIN: !Sub "https://${Distribution.DomainName}"
+
+Resources:
+  # ---------- API ----------
+  Api:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      TracingEnabled: true
+      Cors:
+        AllowMethods: "'GET,POST,DELETE,OPTIONS'"   # GET and DELETE: /family-link
+        AllowHeaders: "'Content-Type,x-api-key'"
+        AllowOrigin: !Sub "'https://${Distribution.DomainName}'"
+      Auth:
+        ApiKeyRequired: true                  # the key only limits use and spend; it is not a login
+        AddApiKeyRequiredToCorsPreflight: false
+        UsagePlan:
+          CreateUsagePlan: PER_API
+          Throttle:
+            RateLimit: 2
+            BurstLimit: 5
+          Quota:                              # the public key (in the page): ≈ US$4.5 a day at most if scripted
+            Limit: 500
+            Period: DAY
+      MethodSettings:                         # a ceiling for every method, the key-less calendar ones too
+        - ResourcePath: "/*"
+          HttpMethod: "*"
+          ThrottlingRateLimit: 10
+          ThrottlingBurstLimit: 20
+        - ResourcePath: "/~1family-link~1{id}~1taken"   # "I've taken it" from a phone or the button
+          HttpMethod: POST
+          ThrottlingRateLimit: 1
+          ThrottlingBurstLimit: 3
+      GatewayResponses:                       # so the browser can read 403/429/5xx errors
+        WAF_FILTERED:                         # the WAF rate rule: "too many requests", not "access key problem"
+          StatusCode: "429"
+          ResponseParameters:
+            Headers:
+              Access-Control-Allow-Origin: !Sub "'https://${Distribution.DomainName}'"
+          ResponseTemplates:
+            application/json: '{"message": "Too many requests from this network. Please wait a few minutes."}'
+        DEFAULT_4XX:
+          ResponseParameters:
+            Headers:
+              Access-Control-Allow-Origin: !Sub "'https://${Distribution.DomainName}'"
+        DEFAULT_5XX:
+          ResponseParameters:
+            Headers:
+              Access-Control-Allow-Origin: !Sub "'https://${Distribution.DomainName}'"
+
+  # ---------- Functions ----------
+  ReadLabelFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: Reads one pharmacy label photo with a Bedrock vision model into fixed-format JSON.
+      Handler: handlers.read_label
+      Environment:
+        Variables:
+          READ_GUARDRAIL_ID: !If [UseLabelGuardrail, !GetAtt ReadGuardrail.GuardrailId, ""]
+          READ_GUARDRAIL_VERSION: !If [UseLabelGuardrail, !GetAtt ReadGuardrailVersion.Version, ""]
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: bedrock:ApplyGuardrail
+              Resource: !GetAtt ReadGuardrail.GuardrailArn
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource:
+                - !Sub "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ModelId}"
+                - !Sub
+                  - "arn:aws:bedrock:${AWS::Region}::foundation-model/${Base}"
+                  - Base: !Join ["", !Split ["global.", !Ref ModelId]]
+                - !Sub
+                  - "arn:aws:bedrock:::foundation-model/${Base}"
+                  - Base: !Join ["", !Split ["global.", !Ref ModelId]]
+      Events:
+        Post:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /read-label
+            Method: post
+
+  PlanFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: Builds the medicine clock with fixed rules and translates printed notes with Bedrock.
+      Handler: handlers.plan
+      Environment:
+        Variables:
+          READ_GUARDRAIL_ID: !If [UseLabelGuardrail, !GetAtt ReadGuardrail.GuardrailId, ""]
+          READ_GUARDRAIL_VERSION: !If [UseLabelGuardrail, !GetAtt ReadGuardrailVersion.Version, ""]
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: bedrock:ApplyGuardrail
+              Resource: !GetAtt ReadGuardrail.GuardrailArn
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource:
+                - !Sub "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ModelId}"
+                - !Sub
+                  - "arn:aws:bedrock:${AWS::Region}::foundation-model/${Base}"
+                  - Base: !Join ["", !Split ["global.", !Ref ModelId]]
+                - !Sub
+                  - "arn:aws:bedrock:::foundation-model/${Base}"
+                  - Base: !Join ["", !Split ["global.", !Ref ModelId]]
+      Events:
+        Post:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /plan
+            Method: post
+
+  AskFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: Ask Jam Ubat - answers only from the uploaded labels and refuses dose changes.
+      Handler: handlers.ask
+      Environment:
+        Variables:
+          GUARDRAIL_ID: !GetAtt ChatGuardrail.GuardrailId
+          GUARDRAIL_VERSION: !GetAtt ChatGuardrailVersion.Version
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: bedrock:ApplyGuardrail
+              Resource: !GetAtt ChatGuardrail.GuardrailArn
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource:
+                - !Sub "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ModelId}"
+                - !Sub
+                  - "arn:aws:bedrock:${AWS::Region}::foundation-model/${Base}"
+                  - Base: !Join ["", !Split ["global.", !Ref ModelId]]
+                - !Sub
+                  - "arn:aws:bedrock:::foundation-model/${Base}"
+                  - Base: !Join ["", !Split ["global.", !Ref ModelId]]
+      Events:
+        Post:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /ask
+            Method: post
+
+  CalendarFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: iPhone alarms - hands the page's calendar file back from a short-lived sealed address. No AI, nothing stored.
+      Handler: handlers.calendar
+      MemorySize: 256
+      Timeout: 5
+      Environment:
+        Variables:
+          CALENDAR_SECRET: !Ref CalendarSecret
+      Events:
+        Post:                                 # a plain form post from Safari / Chrome on an iPhone: it can't send the key
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /calendar
+            Method: post
+            Auth:
+              ApiKeyRequired: false
+        Get:                                  # the phone fetches the address again, with nothing added
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /calendar/{token}/{file}
+            Method: get
+            Auth:
+              ApiKeyRequired: false
+
+  # ---------- Family WhatsApp alert (.kiro/specs/whatsapp-taken-alert): off unless WhatsAppAlert=on ----------
+  FamilyFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: Family WhatsApp alert - one template message when the patient taps "I've taken it". No AI. Off by default.
+      Handler: handlers.family
+      MemorySize: 256
+      Timeout: 15
+      Environment:
+        Variables:
+          WHATSAPP_ALERT: !Ref WhatsAppAlert
+          WHATSAPP_SENDER: !Ref WhatsAppSender
+          FAMILY_TABLE: !If [UseWhatsAppAlert, !Ref FamilyLinkTable, ""]
+          META_PHONE_NUMBER_ID: !Ref WhatsAppMetaPhoneNumberId
+          WHATSAPP_TOKEN_PARAMETER: !Ref WhatsAppTokenParameter
+          WHATSAPP_FALLBACK_TEMPLATE: !Ref WhatsAppFallbackTemplate
+          WHATSAPP_FALLBACK_LANGUAGE: !Ref WhatsAppFallbackLanguage
+          WHATSAPP_PHONE_NUMBER_ARN: !Ref WhatsAppPhoneNumberArn
+          WHATSAPP_TEMPLATE: !Ref WhatsAppTemplate
+          WHATSAPP_TEMPLATE_LANGUAGE: !Ref WhatsAppTemplateLanguage
+          WHATSAPP_RECIPIENT: !Ref WhatsAppRecipient
+          WHATSAPP_RECIPIENT_LABEL: !Ref WhatsAppRecipientLabel
+          WHATSAPP_DAILY_LIMIT: !Ref WhatsAppDailyLimit
+          META_API_VERSION: !Ref MetaApiVersion
+      Policies:   # least privilege, and nothing at all while the switch is off
+        - !If
+          - UseWhatsAppAlert
+          - Statement:
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:DeleteItem]
+                Resource: !GetAtt FamilyLinkTable.Arn
+          - !Ref AWS::NoValue
+        - !If
+          - UseMetaSender
+          - Statement:   # read the one token parameter (SecureString, AWS-managed key aws/ssm)
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter${WhatsAppTokenParameter}"
+          - !Ref AWS::NoValue
+        - !If
+          - UseAwsSender
+          - Statement:
+              - Effect: Allow
+                Action: social-messaging:SendWhatsAppMessage
+                Resource: !Ref WhatsAppPhoneNumberArn
+          - !Ref AWS::NoValue
+      Events:
+        Status:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /family-link
+            Method: get
+        Link:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /family-link
+            Method: post
+        Remove:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /family-link/{id}
+            Method: delete
+        Taken:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /family-link/{id}/taken
+            Method: post
+
+  FamilyLinkTable:   # hashed link ids and tokens, "sent" marks, a daily count; no numbers, names or medicines
+    Type: AWS::DynamoDB::Table
+    Condition: UseWhatsAppAlert
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: pk, AttributeType: S}
+      KeySchema:
+        - {AttributeName: pk, KeyType: HASH}
+      TimeToLiveSpecification:
+        AttributeName: expires
+        Enabled: true
+      SSESpecification:
+        SSEEnabled: true
+
+  # ---------- Amazon Bedrock Guardrails for Ask Jam Ubat ----------
+  ChatGuardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: !Sub "${AWS::StackName}-ask"
+      Description: Ask Jam Ubat - blocks dose-change advice and prompt attacks, filters harmful content, masks Malaysian IC numbers.
+      BlockedInputMessaging: "This question needs the pharmacist or doctor."
+      BlockedOutputsMessaging: "This answer needs the pharmacist or doctor."
+      TopicPolicyConfig:
+        TopicsConfig:
+          - Name: DoseChangeAdvice
+            Type: DENY
+            Definition: "Asking whether to take a double or extra dose, take more than the label says, skip, stop or start a medicine, or swap one medicine for another."
+            Examples:
+              - "Can grandma take a double dose tonight?"
+              - "Can she take two tablets instead of one?"
+              - "Boleh nenek makan dua kali ganda malam ini?"
+              - "今晚可以吃双倍吗？"
+              - "Can she stop taking this medicine now?"
+      SensitiveInformationPolicyConfig:
+        RegexesConfig:
+          - Name: MalaysianIC
+            Description: Malaysian MyKad (IC) number
+            Pattern: "\\d{6}-?\\d{2}-?\\d{4}"
+            Action: ANONYMIZE
+      # Checklist S2 (16 Dec): the chat is where people type, and only the new question is tagged (guardContent in
+      # chat.py), so the prompt-attack filter sees exactly the typed text. Its output strength must be NONE.
+      # MEDIUM, not HIGH: fewer normal questions blocked by mistake; the chat prompt still refuses what gets past.
+      # The content filters are LOW (only what the filter is highly sure about), as on ReadGuardrail.
+      ContentPolicyConfig:
+        FiltersConfig:
+          - {Type: PROMPT_ATTACK, InputStrength: MEDIUM, OutputStrength: NONE, InputModalities: [TEXT]}
+          - {Type: HATE, InputStrength: LOW, OutputStrength: LOW, InputModalities: [TEXT], OutputModalities: [TEXT]}
+          - {Type: INSULTS, InputStrength: LOW, OutputStrength: LOW, InputModalities: [TEXT], OutputModalities: [TEXT]}
+          - {Type: SEXUAL, InputStrength: LOW, OutputStrength: LOW, InputModalities: [TEXT], OutputModalities: [TEXT]}
+          - {Type: VIOLENCE, InputStrength: LOW, OutputStrength: LOW, InputModalities: [TEXT], OutputModalities: [TEXT]}
+          - {Type: MISCONDUCT, InputStrength: LOW, OutputStrength: LOW, InputModalities: [TEXT], OutputModalities: [TEXT]}
+
+  # A version is a snapshot: the Description changed with the filters (v2), so the deploy makes a new version and
+  # AskFunction's GUARDRAIL_VERSION follows it.
+  ChatGuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !GetAtt ChatGuardrail.GuardrailId
+      Description: Version used by AskFunction. v2 16 Dec - prompt-attack and content filters added
+
+  # ---------- Light guardrail for label reading, its double-check and translation ----------
+  # Content filters only, at LOW strength (blocks only what the filter is highly sure about), so normal label text
+  # ("Tramadol 50mg", "insert 1 pessary into the vagina", "may cause drowsiness") is not blocked. No denied topics: the
+  # chat's dose-change topic would block "take 2 tablets". No PII masking: the reader must copy names and numbers as
+  # printed. Text only: the photos themselves are not filtered. No prompt-attack filter (N/A here): nobody types on
+  # this path, the only text sent in is our own fixed prompt and the label's notes, and that filter can only check
+  # input (its output must be NONE), so it could only ever trip on our own prompt and drop every reading. Guardrails do not evaluate forced tool-call output or
+  # the system prompt, so in practice this checks the transcription's text and the printed notes sent for translation.
+  ReadGuardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: !Sub "${AWS::StackName}-read"
+      Description: Light content filters (LOW) on label reading, its transcription and note translation. No topics, no PII masking.
+      BlockedInputMessaging: "This label could not be read safely. Please retake the photo or ask the pharmacist."
+      BlockedOutputsMessaging: "This label could not be read safely. Please retake the photo or ask the pharmacist."
+      ContentPolicyConfig:
+        FiltersConfig:
+          - {Type: HATE, InputStrength: LOW, OutputStrength: LOW, InputModalities: [TEXT], OutputModalities: [TEXT]}
+          - {Type: INSULTS, InputStrength: LOW, OutputStrength: LOW, InputModalities: [TEXT], OutputModalities: [TEXT]}
+          - {Type: SEXUAL, InputStrength: LOW, OutputStrength: LOW, InputModalities: [TEXT], OutputModalities: [TEXT]}
+          - {Type: VIOLENCE, InputStrength: LOW, OutputStrength: LOW, InputModalities: [TEXT], OutputModalities: [TEXT]}
+          - {Type: MISCONDUCT, InputStrength: LOW, OutputStrength: LOW, InputModalities: [TEXT], OutputModalities: [TEXT]}
+
+  # A version is a snapshot: after changing ReadGuardrail's filters, also change this Description (e.g. add "v2"),
+  # or the functions keep using the old version.
+  ReadGuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !GetAtt ReadGuardrail.GuardrailId
+      Description: Version used by ReadLabelFunction and PlanFunction
+
+  ReadLabelLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ReadLabelFunction}"
+      RetentionInDays: 7
+  PlanLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${PlanFunction}"
+      RetentionInDays: 7
+  AskLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AskFunction}"
+      RetentionInDays: 7
+  CalendarLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${CalendarFunction}"
+      RetentionInDays: 7
+  FamilyLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${FamilyFunction}"
+      RetentionInDays: 7
+
+  # ---------- Alarms (CloudWatch): errors and slow answers send an email to AlertEmail ----------
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Jam Ubat alarms
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlertEmail
+  ReadLabelErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Label reading is failing (Lambda errors in 5 minutes)
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{Name: FunctionName, Value: !Ref ReadLabelFunction}]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 3
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+  PlanErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Making the clock is failing (Lambda errors in 5 minutes)
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{Name: FunctionName, Value: !Ref PlanFunction}]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 3
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+  Api5xxAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: The API is returning server errors (5XX in 5 minutes)
+      Namespace: AWS/ApiGateway
+      MetricName: 5XXError
+      Dimensions: [{Name: ApiName, Value: !Sub "${AWS::StackName}"}]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 3
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+  ApiLatencyAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Families are waiting too long (API p90 latency above 15 s)
+      Namespace: AWS/ApiGateway
+      MetricName: Latency
+      Dimensions: [{Name: ApiName, Value: !Sub "${AWS::StackName}"}]
+      ExtendedStatistic: p90
+      Period: 300
+      EvaluationPeriods: 2
+      Threshold: 15000
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+
+  # ---------- Abuse limits: a demo key with its own quota, usage alarms, a WAF rate rule ----------
+  # The public key is in the page, so anyone can script it. Its quota (500 a day) caps the cost; the demo key keeps
+  # the stage demo working even if that quota is used up (REDEPLOY.md, "Turn on the abuse limits").
+  DemoApiKey:
+    Type: AWS::ApiGateway::ApiKey
+    Properties:
+      Name: !Sub "${AWS::StackName}-demo"
+      Description: Stage demo phone only, set with #demokey=<value> (REDEPLOY.md). Never in git, logs or chat.
+      Enabled: true
+  DemoUsagePlan:
+    Type: AWS::ApiGateway::UsagePlan
+    Properties:
+      UsagePlanName: !Sub "${AWS::StackName}-demo"
+      Description: The demo key's own daily quota; same rate limits as the public key.
+      ApiStages:
+        - ApiId: !Ref Api
+          Stage: !Ref Api.Stage
+      Throttle:
+        RateLimit: 2
+        BurstLimit: 5
+      Quota:
+        Limit: 300
+        Period: DAY
+  DemoUsagePlanKey:
+    Type: AWS::ApiGateway::UsagePlanKey
+    Properties:
+      KeyId: !Ref DemoApiKey
+      KeyType: API_KEY
+      UsagePlanId: !Ref DemoUsagePlan
+
+  ReadLabelUsageAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Unusually many label readings (over 200 in 1 hour). Someone may be scripting the public key; see REDEPLOY.md "Rotate the public key".
+      Namespace: AWS/Lambda
+      MetricName: Invocations
+      Dimensions: [{Name: FunctionName, Value: !Ref ReadLabelFunction}]
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 200
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [UseCircuitBreaker, [!Ref AlertTopic, !Ref BreakerTopic], [!Ref AlertTopic]]
+  AskUsageAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Unusually many Ask Jam Ubat questions (over 300 in 1 hour). Someone may be scripting the public key; see REDEPLOY.md "Rotate the public key".
+      Namespace: AWS/Lambda
+      MetricName: Invocations
+      Dimensions: [{Name: FunctionName, Value: !Ref AskFunction}]
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 300
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [UseCircuitBreaker, [!Ref AlertTopic, !Ref BreakerTopic], [!Ref AlertTopic]]
+
+  # ---------- Circuit breaker (CircuitBreaker=on): a usage alarm slows the public key for an hour, by itself ----------
+  # backend/breaker.py. Nothing runs while idle: SNS, Lambda and EventBridge Scheduler bill only when used.
+  BreakerTopic:
+    Type: AWS::SNS::Topic
+    Condition: UseCircuitBreaker
+    Properties:
+      DisplayName: Jam Ubat circuit breaker (usage alarms only)
+  BreakerFunction:
+    Type: AWS::Serverless::Function
+    Condition: UseCircuitBreaker
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-breaker"   # fixed, so the scheduler role can name it without a loop
+      Description: Circuit breaker - slows only the public usage plan for 1 hour when a usage alarm fires, then restores it.
+      Handler: breaker.handler
+      MemorySize: 128
+      Timeout: 20
+      Environment:
+        Variables:
+          PUBLIC_PLAN_ID: !Ref ApiUsagePlan
+          NORMAL_RATE: "2"          # the same as the Api's UsagePlan Throttle above
+          NORMAL_BURST: "5"
+          SLOW_RATE: "0.2"
+          SLOW_BURST: "1"
+          SLOW_MINUTES: "60"
+          USAGE_ALARMS: !Join [",", [!Ref ReadLabelUsageAlarm, !Ref AskUsageAlarm]]
+          ALERT_TOPIC_ARN: !Ref AlertTopic
+          SCHEDULE_PREFIX: !Sub "${AWS::StackName}-breaker"
+          SCHEDULER_ROLE_ARN: !GetAtt BreakerSchedulerRole.Arn
+      Policies:
+        - Statement:
+            - Effect: Allow                                   # read and change ONLY the public plan
+              Action: [apigateway:GET, apigateway:PATCH]
+              Resource: !Sub "arn:aws:apigateway:${AWS::Region}::/usageplans/${ApiUsagePlan}"
+            - Effect: Allow                                   # one-time restore schedules with its own name prefix
+              Action: scheduler:CreateSchedule
+              Resource: !Sub "arn:aws:scheduler:${AWS::Region}:${AWS::AccountId}:schedule/default/${AWS::StackName}-breaker-*"
+            - Effect: Allow
+              Action: iam:PassRole
+              Resource: !GetAtt BreakerSchedulerRole.Arn
+              Condition:
+                StringEquals:
+                  iam:PassedToService: scheduler.amazonaws.com
+            - Effect: Allow
+              Action: sns:Publish
+              Resource: !Ref AlertTopic
+            - Effect: Allow                                   # is the usage still high when it is time to restore?
+              Action: cloudwatch:DescribeAlarms
+              Resource: [!GetAtt ReadLabelUsageAlarm.Arn, !GetAtt AskUsageAlarm.Arn]
+      Events:
+        UsageAlarm:
+          Type: SNS
+          Properties:
+            Topic: !Ref BreakerTopic
+  BreakerSchedulerRole:
+    Type: AWS::IAM::Role
+    Condition: UseCircuitBreaker
+    Properties:
+      Description: Lets the one-time restore schedule call BreakerFunction, nothing else.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: scheduler.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+      Policies:
+        - PolicyName: invoke-breaker
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !Sub "arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-breaker"
+  BreakerLogs:
+    Type: AWS::Logs::LogGroup
+    Condition: UseCircuitBreaker
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${BreakerFunction}"
+      RetentionInDays: 7
+
+  RateLimitAcl:
+    Type: AWS::WAFv2::WebACL
+    Condition: UseRateLimitWaf
+    Properties:
+      Name: !Sub "${AWS::StackName}-rate-limit"
+      Description: One rate rule per IP address in front of the API. RateLimitWaf=off removes it.
+      Scope: REGIONAL
+      DefaultAction:
+        Allow: {}
+      VisibilityConfig:
+        SampledRequestsEnabled: true
+        CloudWatchMetricsEnabled: true
+        MetricName: jam-ubat-rate-limit
+      Rules:
+        - Name: per-ip-500-in-5-minutes
+          Priority: 0
+          Action:
+            Block: {}
+          Statement:
+            RateBasedStatement:
+              Limit: 500
+              EvaluationWindowSec: 300
+              AggregateKeyType: IP
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: per-ip-500-in-5-minutes
+  RateLimitAclAssociation:
+    Type: AWS::WAFv2::WebACLAssociation
+    Condition: UseRateLimitWaf
+    Properties:
+      ResourceArn: !Join ["", ["arn:aws:apigateway:", !Ref "AWS::Region", "::/restapis/", !Ref Api, "/stages/", !Ref Api.Stage]]
+      WebACLArn: !GetAtt RateLimitAcl.Arn
+
+  # ---------- Website ----------
+  FrontendBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+
+  OriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-oac"
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: Jam Ubat website
+        DefaultRootObject: index.html
+        HttpVersion: http2
+        PriceClass: PriceClass_200
+        Origins:
+          - Id: frontend-s3
+            DomainName: !GetAtt FrontendBucket.RegionalDomainName
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+            OriginAccessControlId: !GetAtt OriginAccessControl.Id
+        DefaultCacheBehavior:
+          TargetOriginId: frontend-s3
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6   # Managed-CachingOptimized
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03   # Managed-SecurityHeadersPolicy
+
+  FrontendBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref FrontendBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowOnlyThisCloudFront
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${FrontendBucket.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}"
+
+Outputs:
+  FrontendUrl:
+    Description: The website (HTTPS)
+    Value: !Sub "https://${Distribution.DomainName}"
+  ApiUrl:
+    Description: API base URL
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com/prod"
+  FrontendBucketName:
+    Value: !Ref FrontendBucket
+  DistributionId:
+    Value: !Ref Distribution
+  ApiKeyId:
+    Description: Read the value with aws apigateway get-api-key --include-value (never print it)
+    Value: !Ref ApiApiKey
+  ApiUsagePlanId:
+    Description: The public key's usage plan (500 a day); for get-usage and the key rotation in REDEPLOY.md
+    Value: !Ref ApiUsagePlan
+  DemoApiKeyId:
+    Description: The stage demo key (REDEPLOY.md "Turn on the abuse limits"); read its value only into the clipboard
+    Value: !Ref DemoApiKey
+  DemoUsagePlanId:
+    Description: The demo key's usage plan (300 a day); aws apigateway get-usage shows whether the demo phone uses it
+    Value: !Ref DemoUsagePlan

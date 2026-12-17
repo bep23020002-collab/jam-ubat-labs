@@ -1,0 +1,22 @@
+{
+  "drug_name": "LACTULOSE",
+  "strength": "3.35g/5ml",
+  "form": "liquid",
+  "dose_amount": 15,
+  "dose_unit": "ml",
+  "times_per_day": 1,
+  "printed_times": [
+    "evening"
+  ],
+  "meal": null,
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 100,
+  "dispensed_date": "2026-11-24",
+  "unclear_fields": [],
+  "_id": "L14-lactulose-syrup",
+  "_image": "labels/L14-lactulose-syrup.png",
+  "_pii": [],
+  "accept": {}
+}

@@ -1,0 +1,20 @@
+{
+  "drug_name": "CHLORPHENIRAMINE",
+  "strength": "4mg",
+  "form": "tablet",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "times_per_day": null,
+  "printed_times": [],
+  "meal": null,
+  "as_needed": true,
+  "max_times_per_day": 3,
+  "duration_days": null,
+  "quantity": 15,
+  "dispensed_date": "2026-11-28",
+  "unclear_fields": [],
+  "_id": "L17-chlorpheniramine-prn",
+  "_image": "labels/L17-chlorpheniramine-prn.png",
+  "_pii": [],
+  "accept": {}
+}

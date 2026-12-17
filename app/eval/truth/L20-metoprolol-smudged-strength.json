@@ -1,0 +1,22 @@
+{
+  "drug_name": "METOPROLOL",
+  "strength": null,
+  "form": "tablet",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "times_per_day": 2,
+  "printed_times": [],
+  "meal": null,
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 60,
+  "dispensed_date": "2026-11-28",
+  "unclear_fields": [
+    "strength"
+  ],
+  "_id": "L20-metoprolol-smudged-strength",
+  "_image": "labels/L20-metoprolol-smudged-strength.png",
+  "_pii": [],
+  "accept": {}
+}

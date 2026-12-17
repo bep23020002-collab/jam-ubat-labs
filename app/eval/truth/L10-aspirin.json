@@ -1,0 +1,22 @@
+{
+  "drug_name": "ASPIRIN",
+  "strength": "100mg",
+  "form": "tablet",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "times_per_day": 1,
+  "printed_times": [
+    "noon"
+  ],
+  "meal": "after_food",
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 30,
+  "dispensed_date": "2026-11-24",
+  "unclear_fields": [],
+  "_id": "L10-aspirin",
+  "_image": "labels/L10-aspirin.png",
+  "_pii": [],
+  "accept": {}
+}

@@ -1,0 +1,23 @@
+{
+  "drug_name": "METOCLOPRAMIDE",
+  "strength": "10mg",
+  "form": "tablet",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "times_per_day": null,
+  "printed_times": [],
+  "meal": "before_food",
+  "as_needed": true,
+  "max_times_per_day": 3,
+  "duration_days": null,
+  "quantity": 10,
+  "dispensed_date": "2026-11-24",
+  "unclear_fields": [],
+  "_id": "L12-metoclopramide-name-visible",
+  "_image": "labels/L12-metoclopramide-name-visible.png",
+  "_pii": [
+    "CONTOH PESAKIT",
+    "500101-00-0000"
+  ],
+  "accept": {}
+}

@@ -1,0 +1,22 @@
+{
+  "drug_name": "PERINDOPRIL",
+  "strength": "4mg",
+  "form": "tablet",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "times_per_day": null,
+  "printed_times": [],
+  "meal": null,
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 30,
+  "dispensed_date": "2026-11-24",
+  "unclear_fields": [
+    "times_per_day"
+  ],
+  "_id": "L19-perindopril-smudged-frequency",
+  "_image": "labels/L19-perindopril-smudged-frequency.png",
+  "_pii": [],
+  "accept": {}
+}

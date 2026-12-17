@@ -1,0 +1,23 @@
+{
+  "drug_name": "CALCIUM CARBONATE",
+  "strength": "500mg",
+  "form": "tablet",
+  "dose_amount": 1,
+  "dose_unit": "tablet",
+  "times_per_day": 2,
+  "printed_times": [
+    "morning",
+    "evening"
+  ],
+  "meal": "with_food",
+  "as_needed": false,
+  "max_times_per_day": null,
+  "duration_days": null,
+  "quantity": 60,
+  "dispensed_date": "2026-11-20",
+  "unclear_fields": [],
+  "_id": "L18-calcium-photo",
+  "_image": "labels/L18-calcium-photo.png",
+  "_pii": [],
+  "accept": {}
+}
